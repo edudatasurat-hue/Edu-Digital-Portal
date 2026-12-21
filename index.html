@@ -61,25 +61,24 @@
       <nav class="flex items-center gap-1 bg-indigo-50/70 p-1 rounded-full border border-indigo-100 text-xs sm:text-sm">
         <button id="tabSystems" onclick="switchTab('systems')" class="px-3.5 py-1.5 rounded-full font-semibold bg-indigo-950 text-white cursor-pointer">ระบบงาน</button>
         <button id="tabDocs" onclick="switchTab('docs')" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-indigo-950 cursor-pointer">เอกสาร</button>
-        <button id="tabMissions" onclick="switchTab('missions')" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-indigo-950 cursor-pointer">ภารกิจ</button>
-        <button id="tabStaff" onclick="switchTab('staff')" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:text-indigo-950 cursor-pointer">บุคลากร</button>
       </nav>
     </div>
   </header>
 
   <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 pb-14 flex-1 space-y-10">
 
-    <!-- ==================== TAB 1: SYSTEMS (MATCHING SAMPLE VIBE) ==================== -->
+    <!-- ==================== TAB 1: SYSTEMS ==================== -->
     <section id="pageSystems" class="space-y-10">
-      <!-- Centered Hero & Search -->
       <div class="max-w-3xl mx-auto text-center space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-indigo-100 shadow-sm text-xs font-medium text-indigo-700">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>พร้อมให้บริการออนไลน์ • Education Digital Portal</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-          ศูนย์รวมระบบงานออนไลน์ <span class="grad-title">สำนักการศึกษา</span>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-indigo-950">
+          ศูนย์รวมระบบงานออนไลน์<br>
+          <span class="grad-title">สำนักการศึกษา</span><br>
+          <span class="text-2xl sm:text-4xl font-semibold text-slate-800">เทศบาลนครสุราษฎร์ธานี</span>
         </h1>
 
         <p class="font-sarabun text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -98,7 +97,6 @@
         <div id="catPills" class="flex flex-wrap items-center justify-center gap-2 pt-1"></div>
       </div>
 
-      <!-- Cards Grid -->
       <div id="systemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       <div id="sysEmpty" class="hidden portal-card rounded-3xl p-12 text-center text-sm text-slate-500 border border-indigo-100">ไม่พบระบบงานที่ตรงกับคำค้นหา</div>
     </section>
@@ -110,21 +108,6 @@
         <p class="text-sm text-slate-500">เปิดดูหรือดาวน์โหลดเทศบัญญัติ คู่มือ และแบบฟอร์ม</p>
       </div>
       <div id="docsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-    </section>
-
-    <!-- ==================== TAB 3: MISSIONS ==================== -->
-    <section id="pageMissions" class="hidden space-y-6">
-      <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      <div class="portal-card rounded-3xl p-6 border border-indigo-100 space-y-3">
-        <h2 class="text-base font-bold text-indigo-950">สถานศึกษาในสังกัด (8 แห่ง)</h2>
-        <div id="schoolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm font-medium text-slate-700"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: STAFF ==================== -->
-    <section id="pageStaff" class="hidden space-y-5">
-      <div id="staffPills" class="flex flex-wrap gap-2"></div>
-      <div id="staffGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
   </main>
@@ -200,30 +183,6 @@
           viewUrl: '#',
           downloadUrl: '#'
         }
-      ],
-      missions: [
-        { dept: 'ฝ่ายวิชาการ', items: ['งานส่งเสริมพัฒนาหลักสูตรและคุณภาพการศึกษา', 'งานเทคโนโลยีและนวัตกรรมทางการศึกษา', 'งานบริการข้อมูล สถิติ ช่วยเหลือให้คำแนะนำทางวิชาการ'] },
-        { dept: 'ฝ่ายแผนงานและโครงการ', items: ['แผนพัฒนาการศึกษา', 'งบประมาณรายจ่าย', 'ติดตามและประเมินผลโครงการ'] },
-        { dept: 'ฝ่ายส่งเสริมการศึกษา ศาสนาและวัฒนธรรม', items: ['กีฬาและนันทนาการ', 'ศาสนา ศิลปวัฒนธรรม', 'หอสมุดและแหล่งเรียนรู้'] },
-        { dept: 'สถานศึกษาในสังกัด', items: ['โรงเรียนเทศบาล 5 แห่ง', 'ศูนย์พัฒนาเด็กเล็ก 3 แห่ง'] }
-      ],
-      schools: [
-        'โรงเรียนเทศบาล 1 (แตงอ่อนเผดิมวิทยา)',
-        'โรงเรียนเทศบาล 3 (ตลาดล่าง)',
-        'โรงเรียนเทศบาล 4 (วัดโพธาวาส)',
-        'โรงเรียนเทศบาล 5',
-        'โรงเรียนกีฬาเทศบาลนครสุราษฎร์ธานี',
-        'ศูนย์พัฒนาเด็กเล็กโรงเรียนเทศบาล 4',
-        'ศูนย์พัฒนาเด็กเล็กบ้านบางหลา',
-        'ศูนย์พัฒนาเด็กเล็กโรงเรียนวัดโพธิ์นิมิต'
-      ],
-      staff: [
-        { name: 'ผู้อำนวยการสำนักการศึกษา', position: 'ผู้บริหาร', dept: 'ผู้บริหาร' },
-        { name: 'ผู้อำนวยการส่วนบริหารการศึกษา', position: 'ผู้บริหาร', dept: 'ผู้บริหาร' },
-        { name: 'หัวหน้าฝ่ายวิชาการ', position: 'นักวิชาการศึกษาชำนาญการพิเศษ', dept: 'ฝ่ายวิชาการ' },
-        { name: 'เจ้าหน้าที่งานบริการข้อมูลฯ', position: 'นักวิชาการศึกษา', dept: 'ฝ่ายวิชาการ' },
-        { name: 'เจ้าหน้าที่ฝ่ายแผนงานฯ', position: 'นักวิเคราะห์นโยบายและแผน', dept: 'ฝ่ายแผนงานฯ' },
-        { name: 'เจ้าหน้าที่ฝ่ายส่งเสริมฯ', position: 'นักสันทนาการ / นักวิชาการศึกษา', dept: 'ฝ่ายส่งเสริมฯ' }
       ]
     };
 
@@ -235,11 +194,11 @@
       layers: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>'
     };
 
-    let catFilter = 'ทั้งหมด', staffFilter = 'ทั้งหมด';
+    let catFilter = 'ทั้งหมด';
     const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
     function switchTab(tab) {
-      const map = { systems:'pageSystems', docs:'pageDocs', missions:'pageMissions', staff:'pageStaff' };
+      const map = { systems:'pageSystems', docs:'pageDocs' };
       Object.entries(map).forEach(([k, id]) => {
         document.getElementById(id).classList.toggle('hidden', k !== tab);
         const btn = document.getElementById('tab' + k.charAt(0).toUpperCase() + k.slice(1));
@@ -311,29 +270,9 @@
       }).join('');
     }
 
-    function renderMissions() {
-      document.getElementById('missionsGrid').innerHTML = PORTAL_CONFIG.missions.map(m =>
-        `<div class="portal-card rounded-3xl p-6 border border-indigo-100 space-y-2"><h3 class="text-base font-bold text-indigo-950">${esc(m.dept)}</h3><ul class="font-sarabun text-sm text-slate-600 space-y-1">${m.items.map(i=>`<li>• ${esc(i)}</li>`).join('')}</ul></div>`
-      ).join('');
-      document.getElementById('schoolsGrid').innerHTML = PORTAL_CONFIG.schools.map(s =>
-        `<div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">${esc(s)}</div>`
-      ).join('');
-    }
-
-    function renderStaff() {
-      const depts = ['ทั้งหมด', ...new Set(PORTAL_CONFIG.staff.map(s => s.dept))];
-      document.getElementById('staffPills').innerHTML = depts.map(d =>
-        `<button onclick="staffFilter='${d}';renderStaff();" class="px-3.5 py-1.5 rounded-full text-xs cursor-pointer ${staffFilter===d?'bg-indigo-950 text-white':'bg-white text-slate-600 border border-indigo-100'}">${esc(d)}</button>`
-      ).join('');
-      const list = PORTAL_CONFIG.staff.filter(s => staffFilter==='ทั้งหมด' || s.dept===staffFilter);
-      document.getElementById('staffGrid').innerHTML = list.map(p =>
-        `<div class="portal-card rounded-2xl p-5 border border-indigo-100"><span class="text-[11px] font-semibold text-indigo-700">${esc(p.dept)}</span><h4 class="text-sm font-bold text-indigo-950 mt-1">${esc(p.name)}</h4><p class="text-xs text-slate-500 mt-0.5">${esc(p.position)}</p></div>`
-      ).join('');
-    }
-
     window.onload = function() {
       document.getElementById('updatedTxt').textContent = PORTAL_CONFIG.lastUpdated;
-      renderSystems(); renderDocs(); renderMissions(); renderStaff(); switchTab('systems');
+      renderSystems(); renderDocs(); switchTab('systems');
     };
   </script>
 </body>

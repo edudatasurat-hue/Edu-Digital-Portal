@@ -10,9 +10,9 @@
     body {
       font-family: 'Prompt', sans-serif;
       background:
-        radial-gradient(at 0% 0%, rgba(109, 40, 217, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(30, 58, 138, 0.08) 0px, transparent 50%),
-        #f5f4fa;
+        radial-gradient(at 10% 0%, rgba(109, 40, 217, 0.08) 0px, transparent 48%),
+        radial-gradient(at 92% 0%, rgba(30, 58, 138, 0.08) 0px, transparent 45%),
+        #f4f5fa;
       color: #18122b;
     }
     .font-sarabun { font-family: 'Sarabun', sans-serif; }
@@ -22,7 +22,7 @@
     }
     .portal-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px -12px rgba(36, 19, 69, 0.18);
+      box-shadow: 0 14px 28px -12px rgba(36, 19, 69, 0.16);
       border-color: #c4b5fd;
     }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -31,19 +31,26 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="bg-gradient-to-r from-[#1d0d3b] via-[#2d1659] to-[#1e3a8a] text-white shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 sm:pb-20">
+  <!-- ==================== PORTAL HEADER ==================== -->
+  <header class="bg-gradient-to-r from-[#1d0d3b] via-[#2c1558] to-[#1e3a8a] text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-14 sm:pb-16">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
-         <img src="./logo-edu.png"
-     alt="ตราสัญลักษณ์สำนักการศึกษา"
-     class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-[0_0_8px_rgba(255,255,255,0.92)]"
-     onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is';">
+          <!-- โลโก้กรอบสี่เหลี่ยมพื้นหลังสีขาว -->
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-white p-1.5 border border-amber-300/70 shadow-md flex items-center justify-center shrink-0">
+            <img src="./logo-edu.png"
+                 alt="ตราสัญลักษณ์สำนักการศึกษา"
+                 class="w-full h-full object-contain"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is';">
+          </div>
           <div>
-            <p class="text-[11px] font-semibold text-amber-300 tracking-wide">เทศบาลนครสุราษฎร์ธานี</p>
-            <h1 class="text-lg sm:text-2xl font-bold leading-tight">ศูนย์รวมระบบดิจิทัล สำนักการศึกษา</h1>
-            <p class="text-xs text-purple-100/80 mt-0.5">ทางเข้าเว็บแอป แดชบอร์ด แบบฟอร์ม เอกสาร และข้อมูลหน่วยงาน</p>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 tracking-wide">
+              <span>เทศบาลนครสุราษฎร์ธานี</span>
+              <span class="text-white/40">•</span>
+              <span class="text-purple-100/90 font-normal">ฝ่ายวิชาการ &amp; สำนักการศึกษา</span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-bold leading-tight mt-0.5">ศูนย์รวมระบบดิจิทัล สำนักการศึกษา</h1>
+            <p class="text-xs text-purple-100/80 mt-0.5">รวมเว็บแอป แดชบอร์ด แบบฟอร์ม เอกสาร และข้อมูลหน่วยงาน</p>
           </div>
         </div>
 
@@ -57,17 +64,20 @@
     </div>
   </header>
 
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 -mt-10 pb-12 flex-1 space-y-6">
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 -mt-8 pb-12 flex-1 space-y-6">
 
-    <!-- ==================== TAB 1: SYSTEMS (DEFAULT) ==================== -->
+    <!-- ==================== TAB 1: SYSTEMS ==================== -->
     <section id="pageSystems" class="space-y-6">
-      <div class="portal-card rounded-2xl p-4 sm:p-5 border border-purple-100 shadow-md space-y-3">
-        <input id="sysSearch" oninput="renderSystems()" type="text" placeholder="ค้นหาระบบ แดชบอร์ด หรือแบบฟอร์ม..." class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-purple-600">
-        <div id="rolePills" class="flex flex-wrap gap-2"></div>
+      <div class="portal-card rounded-2xl p-4 border border-purple-100 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <input id="sysSearch" oninput="renderSystems()" type="text" placeholder="ค้นหาระบบ แดชบอร์ด หรือแบบฟอร์ม..." class="flex-1 px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-purple-600">
+        <div id="rolePills" class="flex flex-wrap gap-1.5"></div>
       </div>
 
       <div id="featuredWrap" class="space-y-3">
-        <h2 class="text-sm font-bold text-[#241345] px-1">ระบบหลักที่ใช้งานประจำ</h2>
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-bold text-[#241345]">ระบบหลักที่ใช้งานประจำ</h2>
+          <span id="sysCountTxt" class="text-xs text-slate-400"></span>
+        </div>
         <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
@@ -178,7 +188,7 @@
         }
       ],
       missions: [
-        { dept: 'ฝ่ายวิชาการ', items: ['หลักสูตรและคุณภาพการศึกษา', 'เทคโนโลยีและนวัตกรรม', 'บริการข้อมูล สถิติ และพัฒนาระบบดิจิทัล'] },
+        { dept: 'ฝ่ายวิชาการ', items: ['งานส่งเสริมพัฒนาหลักสูตรและคุณภาพการศึกษา', 'งานเทคโนโลยีและนวัตกรรมทางการศึกษา', 'งานบริการข้อมูล สถิติ ช่วยเหลือให้คำแนะนำทางวิชาการ'] },
         { dept: 'ฝ่ายแผนงานและโครงการ', items: ['แผนพัฒนาการศึกษา', 'งบประมาณรายจ่าย', 'ติดตามและประเมินผลโครงการ'] },
         { dept: 'ฝ่ายส่งเสริมการศึกษา ศาสนาและวัฒนธรรม', items: ['กีฬาและนันทนาการ', 'ศาสนา ศิลปวัฒนธรรม', 'หอสมุดและแหล่งเรียนรู้'] },
         { dept: 'สถานศึกษาในสังกัด', items: ['โรงเรียนเทศบาล 5 แห่ง', 'ศูนย์พัฒนาเด็กเล็ก 3 แห่ง'] }
@@ -235,10 +245,11 @@
     function renderSystems() {
       const q = document.getElementById('sysSearch').value.trim().toLowerCase();
       const roles = ['ทั้งหมด', 'ผู้บริหาร', 'เจ้าหน้าที่', 'สถานศึกษา'];
-      document.getElementById('rolePills').innerHTML = roles.map(r => `<button onclick="roleFilter='${r}';renderSystems();" class="px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${roleFilter===r?'bg-[#241345] text-amber-300':'bg-slate-100 text-slate-600'}">${r === 'ทั้งหมด' ? 'ทั้งหมด' : 'สำหรับ' + r}</button>`).join('');
+      document.getElementById('rolePills').innerHTML = roles.map(r => `<button onclick="roleFilter='${r}';renderSystems();" class="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer ${roleFilter===r?'bg-[#241345] text-amber-300':'bg-slate-100 text-slate-600'}">${r === 'ทั้งหมด' ? 'ทั้งหมด' : 'สำหรับ' + r}</button>`).join('');
       const list = PORTAL_CONFIG.systems.filter(s => (roleFilter==='ทั้งหมด'||(s.roles||[]).includes(roleFilter)) && (!q||`${s.title} ${s.desc} ${s.badge}`.toLowerCase().includes(q)));
       const feat = list.filter(s => s.featured);
       const other = list.filter(s => !s.featured);
+      document.getElementById('sysCountTxt').textContent = `แสดง ${list.length} ระบบ`;
       document.getElementById('featuredWrap').classList.toggle('hidden', !feat.length);
       document.getElementById('otherWrap').classList.toggle('hidden', !other.length);
       document.getElementById('sysEmpty').classList.toggle('hidden', list.length > 0);

@@ -7,292 +7,295 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-mesh: radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.07) 0px, transparent 50%),
-                 radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.07) 0px, transparent 50%),
-                 radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-    body { font-family: 'Prompt', sans-serif; background-color: #f4f6fb; background-image: var(--bg-mesh); background-attachment: fixed; }
     .font-sarabun { font-family: 'Sarabun', sans-serif; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    .card-hover { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
-    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -10px rgba(49, 46, 129, 0.14); border-color: rgba(124, 58, 237, 0.4); }
+    .hero-bg {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.10) 0px, transparent 48%),
+        radial-gradient(at 12% 88%, rgba(245, 158, 11, 0.08) 0px, transparent 45%);
+    }
+    .card-lift {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.08);
+      border-color: #c7d2fe;
+    }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- ==================== TOP STICKY NAVBAR ==================== -->
-  <header class="sticky top-0 z-40 bg-[#241345]/95 backdrop-blur-md border-b border-white/10 text-white shadow-lg">
+  <!-- ==================== STICKY CLEAN NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Brand -->
       <button onclick="switchTab('home')" class="flex items-center gap-3 text-left cursor-pointer group">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white p-1 shadow ring-2 ring-amber-300/60 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-50 p-1 border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:border-indigo-300 transition">
           <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="ตราสัญลักษณ์สำนักการศึกษา" class="w-full h-full object-contain" onerror="this.style.display='none'">
         </div>
         <div>
-          <p class="text-sm sm:text-base font-bold leading-tight tracking-tight">สำนักการศึกษา</p>
-          <p class="text-[11px] sm:text-xs text-amber-200/90 font-medium">เทศบาลนครสุราษฎร์ธานี</p>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-tight">สำนักการศึกษา</p>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">เทศบาลนครสุราษฎร์ธานี</p>
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 bg-white/10 p-1 rounded-2xl border border-white/10">
-        <button id="navHome" onclick="switchTab('home')" class="px-3.5 py-2 text-xs xl:text-sm font-semibold rounded-xl transition cursor-pointer">หน้าแรก</button>
-        <button id="navSystems" onclick="switchTab('systems')" class="px-3.5 py-2 text-xs xl:text-sm font-medium rounded-xl transition cursor-pointer">ระบบดิจิทัล</button>
-        <button id="navDocs" onclick="switchTab('docs')" class="px-3.5 py-2 text-xs xl:text-sm font-medium rounded-xl transition cursor-pointer">คลังเอกสารและเผยแพร่</button>
-        <button id="navMissions" onclick="switchTab('missions')" class="px-3.5 py-2 text-xs xl:text-sm font-medium rounded-xl transition cursor-pointer">โครงสร้างและภารกิจ</button>
-        <button id="navStaff" onclick="switchTab('staff')" class="px-3.5 py-2 text-xs xl:text-sm font-medium rounded-xl transition cursor-pointer">ทำเนียบบุคลากร</button>
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
+        <button id="navHome" onclick="switchTab('home')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">หน้าแรก</button>
+        <button id="navSystems" onclick="switchTab('systems')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">ระบบดิจิทัล</button>
+        <button id="navDocs" onclick="switchTab('docs')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">คลังเอกสาร</button>
+        <button id="navMissions" onclick="switchTab('missions')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">โครงสร้างและภารกิจ</button>
+        <button id="navStaff" onclick="switchTab('staff')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">บุคลากร</button>
       </nav>
 
+      <!-- Quick CTA (Desktop) -->
+      <div class="hidden lg:flex items-center gap-2">
+        <button onclick="switchTab('systems')" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full shadow-sm transition cursor-pointer">
+          <span>บริการออนไลน์</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+
       <!-- Mobile Menu Button -->
-      <button onclick="toggleMobileMenu()" aria-label="เปิดเมนู" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 cursor-pointer">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <button onclick="toggleMobileMenu()" aria-label="เปิดเมนู" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#1c0f38] px-4 py-3 space-y-1">
-      <button id="mNavHome" onclick="switchTab('home')" class="w-full text-left px-3.5 py-2.5 text-sm rounded-xl transition cursor-pointer">หน้าแรก</button>
-      <button id="mNavSystems" onclick="switchTab('systems')" class="w-full text-left px-3.5 py-2.5 text-sm rounded-xl transition cursor-pointer">ระบบดิจิทัล</button>
-      <button id="mNavDocs" onclick="switchTab('docs')" class="w-full text-left px-3.5 py-2.5 text-sm rounded-xl transition cursor-pointer">คลังเอกสารและเผยแพร่</button>
-      <button id="mNavMissions" onclick="switchTab('missions')" class="w-full text-left px-3.5 py-2.5 text-sm rounded-xl transition cursor-pointer">โครงสร้างและภารกิจ</button>
-      <button id="mNavStaff" onclick="switchTab('staff')" class="w-full text-left px-3.5 py-2.5 text-sm rounded-xl transition cursor-pointer">ทำเนียบบุคลากร</button>
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+      <button id="mNavHome" onclick="switchTab('home')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">หน้าแรก</button>
+      <button id="mNavSystems" onclick="switchTab('systems')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">ระบบดิจิทัล</button>
+      <button id="mNavDocs" onclick="switchTab('docs')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">คลังเอกสารและเผยแพร่</button>
+      <button id="mNavMissions" onclick="switchTab('missions')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">โครงสร้างและภารกิจ</button>
+      <button id="mNavStaff" onclick="switchTab('staff')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">ทำเนียบบุคลากร</button>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1">
 
     <!-- ==================== PAGE 1: HOME ==================== -->
     <div id="pageHome">
-      <!-- Hero Banner -->
-      <section class="relative overflow-hidden bg-gradient-to-br from-[#241345] via-[#311b63] to-[#1e3a8a] text-white">
-        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/15 blur-3xl"></div>
+      <!-- Modern Light Hero + Bento Overview -->
+      <section class="hero-bg border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 sm:pb-24">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold">
-                <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-                <span>เว็บไซต์อย่างเป็นทางการ • ศูนย์กลางข้อมูลและบริการดิจิทัล</span>
+            <!-- Left: Editorial Intro -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                <span>Bureau of Education • Surat Thani City Municipality</span>
               </div>
-              <h1 class="text-2xl sm:text-4xl font-bold leading-tight tracking-tight">
+
+              <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.2]">
                 สำนักการศึกษา<br>
-                <span class="text-amber-300">เทศบาลนครสุราษฎร์ธานี</span>
+                <span class="bg-gradient-to-r from-indigo-700 via-violet-700 to-amber-600 bg-clip-text text-transparent">เทศบาลนครสุราษฎร์ธานี</span>
               </h1>
-              <p id="homeVision" class="font-sarabun text-sm sm:text-base text-purple-100/85 max-w-2xl leading-relaxed"></p>
-              <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button onclick="switchTab('systems')" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-indigo-950 rounded-2xl shadow-lg shadow-amber-950/20 transition cursor-pointer">
+
+              <p id="homeVision" class="font-sarabun text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl"></p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="switchTab('systems')" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full shadow-md shadow-indigo-950/15 transition cursor-pointer">
                   <span>เข้าสู่ระบบดิจิทัล</span>
-                  <span>→</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
-                <button onclick="switchTab('docs')" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 rounded-2xl backdrop-blur-md transition cursor-pointer">
-                  <span>คลังเอกสารและเผยแพร่</span>
-                </button>
-                <button onclick="switchTab('missions')" class="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-purple-100 hover:text-white underline-offset-4 hover:underline transition cursor-pointer">
-                  ดูโครงสร้างและภารกิจ
+                <button onclick="switchTab('docs')" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-full transition cursor-pointer">
+                  <span>คลังเอกสารดาวน์โหลด</span>
                 </button>
               </div>
             </div>
 
-            <!-- Right Emblem Card -->
-            <div class="lg:col-span-4 hidden lg:flex justify-end">
-              <div class="w-64 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md p-6 text-center space-y-3 shadow-2xl">
-                <div class="w-28 h-28 mx-auto rounded-2xl bg-white p-2.5 shadow-lg ring-4 ring-amber-300/40 flex items-center justify-center">
-                  <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="โลโก้" class="w-full h-full object-contain" onerror="this.style.display='none'">
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">Bureau of Education</p>
-                  <p class="text-xs text-purple-200/80 mt-0.5">Surat Thani City Municipality</p>
+            <!-- Right: Bento Summary Grid -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+              <div onclick="switchTab('missions')" class="col-span-2 bg-gradient-to-br from-indigo-950 to-slate-900 text-white rounded-3xl p-6 shadow-xl shadow-indigo-950/10 cursor-pointer group">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-medium text-amber-300 uppercase tracking-wider">สถานศึกษาในสังกัด</span>
+                    <p class="text-3xl font-bold mt-1 tabular-nums">8 <span class="text-sm font-normal text-indigo-200">แห่ง</span></p>
+                    <p class="text-xs text-indigo-200/90 mt-1">โรงเรียนเทศบาล 5 แห่ง • ศูนย์พัฒนาเด็กเล็ก 3 แห่ง</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 p-2 flex items-center justify-center shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="โลโก้" class="w-full h-full object-contain" onerror="this.style.display='none'">
+                  </div>
                 </div>
               </div>
+
+              <div onclick="switchTab('systems')" class="bg-white rounded-3xl p-5 border border-slate-200/90 card-lift cursor-pointer">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <p class="text-2xl font-bold text-slate-900 tabular-nums"><span id="statSysCount">-</span> <span class="text-xs font-normal text-slate-500">ระบบ</span></p>
+                <p class="text-xs text-slate-500 mt-0.5">บริการดิจิทัลออนไลน์</p>
+              </div>
+
+              <div onclick="switchTab('docs')" class="bg-white rounded-3xl p-5 border border-slate-200/90 card-lift cursor-pointer">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                </div>
+                <p class="text-2xl font-bold text-slate-900 tabular-nums"><span id="statDocCount">-</span> <span class="text-xs font-normal text-slate-500">รายการ</span></p>
+                <p class="text-xs text-slate-500 mt-0.5">คลังเอกสารและคู่มือ</p>
+              </div>
             </div>
+
           </div>
         </div>
       </section>
 
-      <!-- Home Body -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-12 pb-14 space-y-10 relative z-10">
+      <!-- Home Sections -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
 
-        <!-- Key Stats Strip -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div onclick="switchTab('missions')" class="glass-card card-hover rounded-2xl p-4 sm:p-5 border border-white shadow-md shadow-indigo-950/5 cursor-pointer">
-            <p class="text-xs text-slate-500 font-medium">สถานศึกษาในสังกัด</p>
-            <p class="text-2xl sm:text-3xl font-bold text-indigo-950 mt-1 tabular-nums">8 <span class="text-xs font-normal text-slate-500">แห่ง</span></p>
-            <p class="text-[11px] text-violet-700 mt-1">โรงเรียน 5 แห่ง • ศพด. 3 แห่ง</p>
-          </div>
-          <div onclick="switchTab('missions')" class="glass-card card-hover rounded-2xl p-4 sm:p-5 border border-white shadow-md shadow-indigo-950/5 cursor-pointer">
-            <p class="text-xs text-slate-500 font-medium">โครงสร้างส่วนราชการ</p>
-            <p class="text-2xl sm:text-3xl font-bold text-indigo-950 mt-1 tabular-nums">3 <span class="text-xs font-normal text-slate-500">ฝ่ายหลัก</span></p>
-            <p class="text-[11px] text-sky-700 mt-1">ส่วนบริหารการศึกษา</p>
-          </div>
-          <div onclick="switchTab('systems')" class="glass-card card-hover rounded-2xl p-4 sm:p-5 border border-white shadow-md shadow-indigo-950/5 cursor-pointer">
-            <p class="text-xs text-slate-500 font-medium">ระบบบริการดิจิทัล</p>
-            <p class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1 tabular-nums"><span id="statSysCount">-</span> <span class="text-xs font-normal text-slate-500">ระบบ</span></p>
-            <p class="text-[11px] text-emerald-600 mt-1">แดชบอร์ด • งบประมาณ • ฟอร์ม</p>
-          </div>
-          <div onclick="switchTab('docs')" class="glass-card card-hover rounded-2xl p-4 sm:p-5 border border-white shadow-md shadow-indigo-950/5 cursor-pointer">
-            <p class="text-xs text-slate-500 font-medium">คลังเอกสารและคู่มือ</p>
-            <p class="text-2xl sm:text-3xl font-bold text-amber-700 mt-1 tabular-nums"><span id="statDocCount">-</span> <span class="text-xs font-normal text-slate-500">รายการ</span></p>
-            <p class="text-[11px] text-amber-700 mt-1">พร้อมเปิดดูและดาวน์โหลด</p>
-          </div>
-        </section>
-
-        <!-- Quick Services (Featured Systems) -->
-        <section class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Section 1: Featured Digital Services -->
+        <section class="space-y-6">
+          <div class="flex items-end justify-between gap-4">
             <div>
-              <h2 class="text-lg sm:text-xl font-bold text-indigo-950">ระบบบริการดิจิทัลหลัก</h2>
-              <p class="text-xs sm:text-sm text-slate-500">เข้าถึงระบบงานสำคัญของสำนักการศึกษาได้ทันที</p>
+              <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Digital Services</p>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">ระบบบริการดิจิทัลหลัก</h2>
             </div>
-            <button onclick="switchTab('systems')" class="text-xs sm:text-sm font-semibold text-violet-700 hover:text-violet-900 cursor-pointer shrink-0">ดูทั้งหมด →</button>
+            <button onclick="switchTab('systems')" class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer shrink-0">
+              <span>ดูทุกระบบ</span>
+              <span>→</span>
+            </button>
           </div>
-          <div id="homeFeaturedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div id="homeFeaturedGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- News & Highlights -->
-        <section class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-lg sm:text-xl font-bold text-indigo-950">ข่าวประชาสัมพันธ์และกิจกรรม</h2>
-              <p class="text-xs sm:text-sm text-slate-500">ประกาศ ภารกิจ และความเคลื่อนไหวด้านการศึกษาของเทศบาลนครสุราษฎร์ธานี</p>
-            </div>
+        <!-- Section 2: News & Announcements -->
+        <section class="space-y-6">
+          <div>
+            <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">News & Updates</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">ข่าวประชาสัมพันธ์และประกาศ</h2>
           </div>
-          <div id="homeNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div id="homeNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- Contact Section -->
-        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-white shadow-md shadow-indigo-950/5">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-7 space-y-2.5">
-              <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800">ติดต่อสอบถาม</span>
-              <h2 class="text-lg sm:text-xl font-bold text-indigo-950">สำนักการศึกษา เทศบาลนครสุราษฎร์ธานี</h2>
-              <p id="contactAddress" class="font-sarabun text-sm text-slate-600 leading-relaxed"></p>
-              <div class="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm text-slate-700">
-                <span id="contactPhone"></span>
-                <span id="contactHours"></span>
+        <!-- Section 3: Contact Banner -->
+        <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="inline-block text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">ติดต่อสำนักการศึกษา</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900">เทศบาลนครสุราษฎร์ธานี</h2>
+              <p id="contactAddress" class="font-sarabun text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+              <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-700">
+                <span id="contactPhone" class="inline-flex items-center gap-1.5"></span>
+                <span id="contactHours" class="inline-flex items-center gap-1.5"></span>
               </div>
             </div>
-            <div id="contactActions" class="lg:col-span-5 flex flex-wrap lg:justify-end gap-2.5"></div>
+            <div id="contactActions" class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3"></div>
           </div>
         </section>
 
       </div>
     </div>
 
-    <!-- ==================== INNER PAGE HEADER BANNER (Shared for Tabs 2–5) ==================== -->
-    <div id="subPageBanner" class="hidden relative overflow-hidden bg-gradient-to-br from-[#241345] via-[#311b63] to-[#1e3a8a] text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16">
-        <span id="subBannerBadge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30"></span>
-        <h1 id="subBannerTitle" class="text-xl sm:text-2xl font-bold mt-2"></h1>
-        <p id="subBannerDesc" class="text-xs sm:text-sm text-purple-100/80 mt-1 font-sarabun"></p>
+    <!-- ==================== SUB-PAGE HEADER (Clean Light) ==================== -->
+    <div id="subPageBanner" class="hidden bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <p id="subBannerBadge" class="text-xs font-semibold text-indigo-600 uppercase tracking-wider"></p>
+        <h1 id="subBannerTitle" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5"></h1>
+        <p id="subBannerDesc" class="font-sarabun text-sm sm:text-base text-slate-500 mt-1.5 max-w-2xl"></p>
       </div>
     </div>
 
     <!-- ==================== PAGE 2: DIGITAL SYSTEMS ==================== -->
-    <section id="pageSystems" class="hidden max-w-7xl mx-auto px-4 sm:px-6 -mt-10 pb-14 space-y-6 relative z-10">
-      <div class="glass-card rounded-3xl p-5 border border-white shadow-md shadow-indigo-950/5 space-y-4">
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <svg class="w-5 h-5 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </div>
-          <input id="sysSearch" oninput="renderSystems()" type="text" placeholder="ค้นหาชื่อระบบ, แดชบอร์ด หรือแบบฟอร์ม..." class="w-full pl-12 pr-4 py-3 text-sm font-medium bg-white border-2 border-violet-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-violet-500/20 focus:border-violet-600 transition">
+    <section id="pageSystems" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="sysSearch" oninput="renderSystems()" type="text" placeholder="ค้นหาชื่อระบบหรือแบบฟอร์ม..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
         </div>
-        <div id="rolePills" class="flex flex-wrap gap-2"></div>
+        <div id="rolePills" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <div id="featuredWrap" class="space-y-3">
-        <div class="flex items-center gap-2 px-1">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <h2 class="text-sm sm:text-base font-bold text-slate-800">ระบบหลักที่ใช้งานประจำ</h2>
-        </div>
-        <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="featuredWrap" class="space-y-4">
+        <h2 class="text-sm font-bold text-slate-800">ระบบหลักที่ใช้งานประจำ</h2>
+        <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
 
-      <div id="otherWrap" class="space-y-3">
-        <div class="flex items-center gap-2 px-1">
-          <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
-          <h2 class="text-sm sm:text-base font-bold text-slate-800">ระบบงานและแบบฟอร์มอื่นๆ</h2>
-        </div>
-        <div id="otherGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="otherWrap" class="space-y-4">
+        <h2 class="text-sm font-bold text-slate-800">ระบบงานและแบบฟอร์มอื่นๆ</h2>
+        <div id="otherGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
 
-      <div id="sysEmpty" class="hidden glass-card rounded-3xl p-12 text-center border border-white text-slate-500 text-sm">ไม่พบระบบที่ตรงกับคำค้นหา</div>
+      <div id="sysEmpty" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 text-sm">ไม่พบระบบที่ตรงกับคำค้นหา</div>
     </section>
 
     <!-- ==================== PAGE 3: DOCUMENTS & KNOWLEDGE ==================== -->
-    <section id="pageDocs" class="hidden max-w-7xl mx-auto px-4 sm:px-6 -mt-10 pb-14 space-y-5 relative z-10">
-      <div class="glass-card rounded-3xl p-5 border border-white shadow-md shadow-indigo-950/5 space-y-4">
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <svg class="w-5 h-5 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </div>
-          <input id="docSearch" oninput="renderDocs()" type="text" placeholder="ค้นหาชื่อเอกสาร, แบบฟอร์ม, ระเบียบ หรือสื่อเผยแพร่ความรู้..." class="w-full pl-12 pr-4 py-3 text-sm font-medium bg-white border-2 border-violet-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-violet-500/20 focus:border-violet-600 transition">
+    <section id="pageDocs" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4">
+        <div class="relative max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="docSearch" oninput="renderDocs()" type="text" placeholder="ค้นหาชื่อเอกสาร, แบบฟอร์ม หรือคู่มือ..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
         </div>
-        <div id="docCatPills" class="flex flex-wrap gap-2"></div>
+        <div id="docCatPills" class="flex flex-wrap gap-1.5"></div>
       </div>
 
       <div id="docsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      <div id="docsEmpty" class="hidden glass-card rounded-3xl p-12 text-center border border-white text-slate-500 text-sm">ไม่พบเอกสารที่ตรงกับเงื่อนไข</div>
+      <div id="docsEmpty" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 text-sm">ไม่พบเอกสารที่ตรงกับเงื่อนไข</div>
     </section>
 
     <!-- ==================== PAGE 4: STRUCTURE & MISSIONS ==================== -->
-    <section id="pageMissions" class="hidden max-w-7xl mx-auto px-4 sm:px-6 -mt-10 pb-14 space-y-5 relative z-10">
-      <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <section id="pageMissions" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
     <!-- ==================== PAGE 5: PERSONNEL DIRECTORY ==================== -->
-    <section id="pageStaff" class="hidden max-w-7xl mx-auto px-4 sm:px-6 -mt-10 pb-14 space-y-5 relative z-10">
-      <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white shadow-md shadow-indigo-950/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span class="text-xs sm:text-sm font-semibold text-slate-700">กรองรายชื่อตามฝ่าย/ส่วนงาน:</span>
+    <section id="pageStaff" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span class="text-xs sm:text-sm font-semibold text-slate-700">เลือกดูตามฝ่าย/ส่วนงาน</span>
         <div id="staffDeptPills" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <div id="execWrap" class="space-y-3">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-violet-700 px-1">ผู้บริหารสำนักการศึกษา</h3>
-        <div id="execGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="execWrap" class="space-y-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700">ผู้บริหารสำนักการศึกษา</h3>
+        <div id="execGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
 
-      <div id="teamWrap" class="space-y-3">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">บุคลากรและเจ้าหน้าที่</h3>
+      <div id="teamWrap" class="space-y-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">บุคลากรและเจ้าหน้าที่</h3>
         <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== NEWS DETAIL MODAL ==================== -->
-  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='newsModal') closeNewsModal()">
+  <!-- ==================== NEWS MODAL ==================== -->
+  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='newsModal') closeNewsModal()">
     <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200">
-      <div class="px-6 py-4 bg-gradient-to-r from-[#241345] to-[#1e3a8a] text-white flex items-start justify-between gap-3">
+      <div class="p-6 border-b border-slate-100 flex items-start justify-between gap-4">
         <div>
-          <span id="nmTag" class="text-[11px] bg-amber-400/20 text-amber-200 border border-amber-300/40 px-2.5 py-0.5 rounded-full font-medium"></span>
-          <h3 id="nmTitle" class="text-base sm:text-lg font-bold mt-2 leading-snug"></h3>
-          <p id="nmDate" class="text-xs text-purple-200/80 mt-1"></p>
+          <span id="nmTag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700"></span>
+          <h3 id="nmTitle" class="text-lg font-bold text-slate-900 mt-2 leading-snug"></h3>
+          <p id="nmDate" class="text-xs text-slate-400 mt-1"></p>
         </div>
-        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 cursor-pointer">✕</button>
       </div>
-      <div class="p-6 space-y-4">
-        <p id="nmBody" class="font-sarabun text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"></p>
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <a id="nmLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 text-xs sm:text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-xl">เปิดลิงก์รายละเอียด ↗</a>
-          <button onclick="closeNewsModal()" class="px-4 py-2 text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl cursor-pointer">ปิด</button>
+      <div class="p-6 space-y-5">
+        <p id="nmBody" class="font-sarabun text-base text-slate-600 leading-relaxed whitespace-pre-line"></p>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <a id="nmLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 text-xs sm:text-sm font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full">เปิดลิงก์รายละเอียด ↗</a>
+          <button onclick="closeNewsModal()" class="px-4 py-2 text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full cursor-pointer">ปิด</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="mt-auto border-t border-slate-200/80 bg-white/85 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+  <footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white p-1 border border-slate-200 shrink-0 hidden sm:flex items-center justify-center">
+        <div class="w-9 h-9 rounded-lg bg-slate-50 p-1 border border-slate-200 shrink-0 hidden sm:flex items-center justify-center">
           <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="โลโก้" class="w-full h-full object-contain" onerror="this.style.display='none'">
         </div>
         <div>
@@ -310,18 +313,16 @@
     // =========================================================================
     const PORTAL_CONFIG = {
       lastUpdated: 'อัปเดตล่าสุด: ธันวาคม 2569',
-      vision: 'มุ่งมั่นพัฒนาคุณภาพการศึกษา ส่งเสริมศาสนา ศิลปวัฒนธรรม กีฬา นันทนาการ และยกระดับการบริหารจัดการด้วยระบบข้อมูลดิจิทัลอย่างโปร่งใสและทันสมัย เพื่อประชาชนและสถานศึกษาในสังกัดเทศบาลนครสุราษฎร์ธานี',
+      vision: 'มุ่งมั่นพัฒนาคุณภาพการศึกษา ส่งเสริมศาสนา ศิลปวัฒนธรรม กีฬา นันทนาการ และยกระดับการบริหารจัดการด้วยระบบข้อมูลดิจิทัลอย่างโปร่งใสและทันสมัย เพื่อประชาชนและสถานศึกษาในสังกัด',
 
-      // ข้อมูลติดต่อ (แสดงด้านล่างหน้าแรก)
       contact: {
         address: 'สำนักงานเทศบาลนครสุราษฎร์ธานี เลขที่ 233 ถนนหน้าเมือง ตำบลตลาด อำเภอเมืองสุราษฎร์ธานี จังหวัดสุราษฎร์ธานี 84000',
-        phone: 'โทร. 077-282-xxx (ต่อ สำนักการศึกษา)',
+        phone: '077-282-xxx (ต่อ สำนักการศึกษา)',
         hours: 'จันทร์ – ศุกร์ เวลา 08.30 – 16.30 น.',
         mapUrl: 'https://maps.google.com/?q=เทศบาลนครสุราษฎร์ธานี',
-        facebookUrl: '' // ใส่ลิงก์เพจ Facebook สำนักการศึกษาได้ (ถ้าเว้นว่าง ปุ่มจะซ่อนอัตโนมัติ)
+        facebookUrl: ''
       },
 
-      // ข่าวประชาสัมพันธ์และกิจกรรมเด่น (แสดงหน้าแรก)
       news: [
         {
           tag: 'ระบบดิจิทัล',
@@ -334,22 +335,22 @@
         {
           tag: 'ข้อมูลสถิติ',
           date: 'ปีงบประมาณ 2570',
-          title: 'แจ้งแนวทางการจัดเก็บข้อมูลสถิติพื้นฐานสถานศึกษาในสังกัด 8 แห่ง',
+          title: 'แนวทางการจัดเก็บข้อมูลสถิติพื้นฐานสถานศึกษาในสังกัด 8 แห่ง',
           summary: 'ขอความร่วมมือโรงเรียนเทศบาล 5 แห่ง และศูนย์พัฒนาเด็กเล็ก 3 แห่ง รายงานข้อมูลสถิติพื้นฐานผ่านระบบออนไลน์ตามรอบปฏิทิน',
           detail: 'เพื่อให้การจัดทำฐานข้อมูลสถิติทางการศึกษาของเทศบาลนครสุราษฎร์ธานีเป็นปัจจุบันและถูกต้องครบถ้วน ขอให้สถานศึกษาในสังกัดดำเนินการกรอกข้อมูลชุดที่ 1 ผ่านช่องทางระบบดิจิทัลบนเว็บไซต์นี้',
           url: ''
         },
         {
-          tag: 'ประกาศ / เอกสาร',
+          tag: 'เอกสารเผยแพร่',
           date: 'ปีงบประมาณ 2570',
           title: 'เผยแพร่เล่มเทศบัญญัติงบประมาณรายจ่าย พ.ศ. 2570 (ฉบับจริง PDF)',
-          summary: 'สามารถเปิดดูและดาวน์โหลดเล่มเทศบัญญัติงบประมาณรายจ่ายฉบับประกาศใช้ได้แล้วที่เมนู คลังเอกสารและเผยแพร่',
-          detail: 'เจ้าหน้าที่และผู้สนใจสามารถเข้าไปเปิดดูหรือดาวน์โหลดไฟล์ PDF เล่มเทศบัญญัติงบประมาณรายจ่าย ประจำปีงบประมาณ พ.ศ. 2570 ได้โดยตรงจากแท็บคลังเอกสารและเผยแพร่',
+          summary: 'สามารถเปิดดูและดาวน์โหลดเล่มเทศบัญญัติงบประมาณรายจ่ายฉบับประกาศใช้ได้แล้วที่เมนู คลังเอกสาร',
+          detail: 'เจ้าหน้าที่และผู้สนใจสามารถเข้าไปเปิดดูหรือดาวน์โหลดไฟล์ PDF เล่มเทศบัญญัติงบประมาณรายจ่าย ประจำปีงบประมาณ พ.ศ. 2570 ได้โดยตรงจากเมนูคลังเอกสาร',
           url: 'https://drive.google.com/file/d/1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu/view?usp=drivesdk'
         }
       ],
 
-      // 1. ระบบดิจิทัลและแบบฟอร์ม
+      // icon: 'chart' | 'school' | 'box' | 'form' | 'folder'
       systems: [
         {
           title: 'ระบบข้อมูลเทศบัญญัติและติดตามผลงบประมาณ',
@@ -359,8 +360,8 @@
           status: 'ใช้งานจริง',
           roles: ['ผู้บริหาร', 'เจ้าหน้าที่'],
           featured: true,
-          color: 'violet',
-          icon: '📊'
+          color: 'indigo',
+          icon: 'chart'
         },
         {
           title: 'ระบบฐานข้อมูลและแดชบอร์ดสถิติการศึกษา',
@@ -371,7 +372,7 @@
           roles: ['ผู้บริหาร', 'เจ้าหน้าที่', 'สถานศึกษา'],
           featured: true,
           color: 'sky',
-          icon: '🏫'
+          icon: 'school'
         },
         {
           title: 'ระบบคุมวัสดุออนไลน์ (ฝ่ายวิชาการ)',
@@ -382,7 +383,7 @@
           roles: ['เจ้าหน้าที่'],
           featured: true,
           color: 'emerald',
-          icon: '📦'
+          icon: 'box'
         },
         {
           title: 'แบบฟอร์มส่งสถิติพื้นฐานสถานศึกษา 8 แห่ง (ชุดที่ 1)',
@@ -393,7 +394,7 @@
           roles: ['สถานศึกษา', 'เจ้าหน้าที่'],
           featured: false,
           color: 'amber',
-          icon: '📝'
+          icon: 'form'
         },
         {
           title: 'แบบฟอร์มสถิติภายในสำนักการศึกษา (ชุดที่ 2)',
@@ -403,16 +404,15 @@
           status: 'ใช้งานจริง',
           roles: ['เจ้าหน้าที่'],
           featured: false,
-          color: 'indigo',
-          icon: '🗂️'
+          color: 'violet',
+          icon: 'folder'
         }
       ],
 
-      // 2. คลังเอกสารและเผยแพร่ความรู้
       documents: [
         {
           title: 'เทศบัญญัติงบประมาณรายจ่าย ประจำปีงบประมาณ พ.ศ. 2570 (ฉบับจริง)',
-          desc: 'เล่มเทศบัญญัติงบประมาณรายจ่ายฉบับประกาศใช้ เทศบาลนครสุราษฎร์ธานี (PDF)',
+          desc: 'เล่มเทศบัญญัติงบประมาณรายจ่ายฉบับประกาศใช้ เทศบาลนครสุราษฎร์ธานี',
           category: 'งบประมาณและแผนงาน',
           fileType: 'PDF',
           date: 'ปีงบประมาณ 2570',
@@ -448,12 +448,11 @@
         }
       ],
 
-      // 3. โครงสร้างและภารกิจ
       missions: [
         {
           dept: 'ฝ่ายวิชาการ',
           sub: 'ส่วนบริหารการศึกษา',
-          color: 'violet',
+          color: 'indigo',
           items: [
             'งานส่งเสริมพัฒนาหลักสูตรและคุณภาพการศึกษาของสถานศึกษาในสังกัด',
             'งานเทคโนโลยีและนวัตกรรมทางการศึกษา',
@@ -492,7 +491,6 @@
         }
       ],
 
-      // 4. ทำเนียบบุคลากร
       staff: [
         { name: 'ผู้อำนวยการสำนักการศึกษา', position: 'ผู้อำนวยการสำนักการศึกษา', dept: 'ผู้บริหาร', duty: 'กำกับดูแลและบริหารงานภาพรวมสำนักการศึกษา', photo: '', isExec: true },
         { name: 'ผู้อำนวยการส่วนบริหารการศึกษา', position: 'ผู้อำนวยการส่วนบริหารการศึกษา', dept: 'ผู้บริหาร', duty: 'กำกับดูแลงานวิชาการ แผนงาน และส่งเสริมการศึกษา', photo: '', isExec: true },
@@ -504,26 +502,34 @@
     };
 
     // =========================================================================
-    //  APP LOGIC
+    //  SVG ICONS & HELPERS
     // =========================================================================
-    let selectedRole = 'ทั้งหมด';
-    let selectedDocCat = 'ทั้งหมด';
-    let selectedStaffDept = 'ทั้งหมด';
+    const ICONS = {
+      chart:  '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>',
+      school: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>',
+      box:    '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>',
+      form:   '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
+      folder: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>'
+    };
+
+    const COLOR_MAP = {
+      indigo:  'bg-indigo-50 text-indigo-700',
+      violet:  'bg-violet-50 text-violet-700',
+      sky:     'bg-sky-50 text-sky-700',
+      emerald: 'bg-emerald-50 text-emerald-700',
+      amber:   'bg-amber-50 text-amber-700'
+    };
 
     const SUB_BANNERS = {
-      systems:  { badge: 'Digital Services', title: 'ศูนย์รวมระบบดิจิทัลและแบบฟอร์มออนไลน์', desc: 'รวมเว็บแอปพลิเคชัน แดชบอร์ดติดตามผล และแบบฟอร์มจัดเก็บข้อมูลของสำนักการศึกษา' },
+      systems:  { badge: 'Digital Services', title: 'ระบบดิจิทัลและแบบฟอร์มออนไลน์', desc: 'รวมเว็บแอปพลิเคชัน แดชบอร์ดติดตามผล และแบบฟอร์มจัดเก็บข้อมูลของสำนักการศึกษา' },
       docs:     { badge: 'Knowledge & Downloads', title: 'คลังเอกสาร ดาวน์โหลด และเผยแพร่ความรู้', desc: 'เอกสารงบประมาณ แบบฟอร์ม ระเบียบ หนังสือสั่งการ และคู่มือการใช้งาน' },
       missions: { badge: 'Organization & Missions', title: 'โครงสร้างและภารกิจ สำนักการศึกษา', desc: 'แบ่งส่วนราชการ อำนาจหน้าที่ และสถานศึกษาในสังกัดเทศบาลนครสุราษฎร์ธานี' },
       staff:    { badge: 'Personnel Directory', title: 'ทำเนียบบุคลากร สำนักการศึกษา', desc: 'ผู้บริหารและเจ้าหน้าที่ผู้รับผิดชอบงานในแต่ละฝ่าย' }
     };
 
-    const COLOR_MAP = {
-      violet: 'bg-violet-50 text-violet-700 border-violet-200',
-      sky: 'bg-sky-50 text-sky-700 border-sky-200',
-      emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      amber: 'bg-amber-50 text-amber-800 border-amber-200',
-      indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200'
-    };
+    let selectedRole = 'ทั้งหมด';
+    let selectedDocCat = 'ทั้งหมด';
+    let selectedStaffDept = 'ทั้งหมด';
 
     function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
@@ -540,11 +546,11 @@
       Object.entries(tabs).forEach(([k, ids]) => {
         const active = k === tab;
         document.getElementById(ids.nav).className = active
-          ? 'px-3.5 py-2 text-xs xl:text-sm font-semibold rounded-xl transition bg-white text-indigo-950 shadow-sm cursor-pointer'
-          : 'px-3.5 py-2 text-xs xl:text-sm font-medium rounded-xl transition text-purple-100 hover:text-white hover:bg-white/10 cursor-pointer';
+          ? 'px-4 py-1.5 text-xs xl:text-sm font-semibold rounded-full bg-white text-indigo-950 shadow-sm transition cursor-pointer'
+          : 'px-4 py-1.5 text-xs xl:text-sm font-medium rounded-full text-slate-600 hover:text-slate-900 transition cursor-pointer';
         document.getElementById(ids.mNav).className = active
-          ? 'w-full text-left px-3.5 py-2.5 text-sm font-semibold rounded-xl bg-white text-indigo-950 cursor-pointer'
-          : 'w-full text-left px-3.5 py-2.5 text-sm font-medium rounded-xl text-purple-100 hover:bg-white/10 cursor-pointer';
+          ? 'w-full text-left px-4 py-2.5 text-sm font-semibold rounded-xl bg-indigo-50 text-indigo-900 cursor-pointer'
+          : 'w-full text-left px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 hover:bg-slate-50 cursor-pointer';
         document.getElementById(ids.page).classList.toggle('hidden', !active);
       });
 
@@ -563,43 +569,41 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- Home Page ---
+    // --- Home ---
     function renderHome() {
       document.getElementById('homeVision').textContent = PORTAL_CONFIG.vision;
       document.getElementById('statSysCount').textContent = PORTAL_CONFIG.systems.length;
       document.getElementById('statDocCount').textContent = PORTAL_CONFIG.documents.length;
 
-      // Featured Systems
       const featured = PORTAL_CONFIG.systems.filter(s => s.featured);
       document.getElementById('homeFeaturedGrid').innerHTML = featured.map(sysCardHtml).join('');
 
-      // News
       document.getElementById('homeNewsGrid').innerHTML = PORTAL_CONFIG.news.map((n, idx) => `
-        <article onclick="openNewsModal(${idx})" class="glass-card card-hover rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between gap-3 cursor-pointer">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="font-semibold px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">${escapeHtml(n.tag)}</span>
+        <article onclick="openNewsModal(${idx})" class="bg-white card-lift rounded-2xl p-6 border border-slate-200/90 flex flex-col justify-between gap-4 cursor-pointer">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(n.tag)}</span>
               <span class="text-slate-400">${escapeHtml(n.date)}</span>
             </div>
-            <h3 class="text-[15px] font-bold text-slate-900 leading-snug line-clamp-2">${escapeHtml(n.title)}</h3>
-            <p class="font-sarabun text-xs sm:text-sm text-slate-500 line-clamp-3 leading-relaxed">${escapeHtml(n.summary)}</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2">${escapeHtml(n.title)}</h3>
+            <p class="font-sarabun text-sm text-slate-500 line-clamp-3 leading-relaxed">${escapeHtml(n.summary)}</p>
           </div>
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-violet-700">
-            <span>อ่านรายละเอียด</span>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-700">
+            <span>อ่านเพิ่มเติม</span>
             <span>→</span>
           </div>
         </article>
       `).join('');
 
-      // Contact
       const c = PORTAL_CONFIG.contact;
       document.getElementById('contactAddress').textContent = c.address;
-      document.getElementById('contactPhone').innerHTML = `📞 <strong>โทรศัพท์:</strong> ${escapeHtml(c.phone)}`;
-      document.getElementById('contactHours').innerHTML = `🕒 <strong>เวลาทำการ:</strong> ${escapeHtml(c.hours)}`;
+      document.getElementById('contactPhone').innerHTML = `<svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span>${escapeHtml(c.phone)}</span>`;
+      document.getElementById('contactHours').innerHTML = `<svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${escapeHtml(c.hours)}</span>`;
+
       const actions = [];
-      if (c.mapUrl) actions.push(`<a href="${escapeHtml(c.mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-xl transition">📍 เปิดแผนที่นำทาง</a>`);
-      if (c.facebookUrl) actions.push(`<a href="${escapeHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">เพจ Facebook ↗</a>`);
-      actions.push(`<button onclick="switchTab('staff')" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 rounded-xl transition cursor-pointer">ดูทำเนียบบุคลากร</button>`);
+      if (c.mapUrl) actions.push(`<a href="${escapeHtml(c.mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full transition">เปิดแผนที่นำทาง ↗</a>`);
+      if (c.facebookUrl) actions.push(`<a href="${escapeHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-full transition">Facebook ↗</a>`);
+      actions.push(`<button onclick="switchTab('staff')" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full transition cursor-pointer">ทำเนียบบุคลากร</button>`);
       document.getElementById('contactActions').innerHTML = actions.join('');
     }
 
@@ -621,7 +625,7 @@
     function renderRolePills() {
       const roles = ['ทั้งหมด', 'ผู้บริหาร', 'เจ้าหน้าที่', 'สถานศึกษา'];
       document.getElementById('rolePills').innerHTML = roles.map(r => `
-        <button onclick="selectedRole='${r}'; renderRolePills(); renderSystems();" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${selectedRole === r ? 'bg-indigo-950 text-white border-indigo-950 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+        <button onclick="selectedRole='${r}'; renderRolePills(); renderSystems();" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${selectedRole === r ? 'bg-indigo-950 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
           ${r === 'ทั้งหมด' ? 'ทั้งหมด' : 'สำหรับ' + r}
         </button>
       `).join('');
@@ -629,26 +633,28 @@
 
     function sysCardHtml(s) {
       const isPlaceholder = !s.url || s.url.startsWith('#');
-      const badgeCls = COLOR_MAP[s.color] || COLOR_MAP.violet;
+      const iconCls = COLOR_MAP[s.color] || COLOR_MAP.indigo;
+      const iconSvg = ICONS[s.icon] || ICONS.chart;
       return `
-        <article class="glass-card card-hover rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
+        <article class="bg-white card-lift rounded-2xl p-6 border border-slate-200/90 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
             <div class="flex items-start justify-between gap-2">
-              <span class="w-11 h-11 rounded-2xl border ${badgeCls} flex items-center justify-center text-xl shrink-0">${s.icon || '🔗'}</span>
-              <div class="flex flex-wrap justify-end gap-1">
-                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeCls}">${escapeHtml(s.badge)}</span>
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full ${isPlaceholder ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${isPlaceholder ? 'รอใส่ลิงก์' : escapeHtml(s.status)}</span>
+              <div class="w-11 h-11 rounded-2xl ${iconCls} flex items-center justify-center shrink-0">${iconSvg}</div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(s.badge)}</span>
+                ${isPlaceholder ? '<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700">รอใส่ลิงก์</span>' : '<span class="w-2 h-2 rounded-full bg-emerald-500" title="พร้อมใช้งาน"></span>'}
               </div>
             </div>
             <div>
-              <h3 class="text-[15px] font-bold text-slate-900 leading-snug">${escapeHtml(s.title)}</h3>
-              <p class="font-sarabun text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">${escapeHtml(s.desc)}</p>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(s.title)}</h3>
+              <p class="font-sarabun text-sm text-slate-500 mt-1.5 leading-relaxed">${escapeHtml(s.desc)}</p>
             </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1">${(s.roles || []).map(r => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">${escapeHtml(r)}</span>`).join('')}</div>
-            <a href="${escapeHtml(s.url)}" ${isPlaceholder ? 'onclick="alert(\'กรุณานำลิงก์จริงมาใส่ใน PORTAL_CONFIG ก่อนใช้งาน\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold rounded-xl transition shrink-0 ${isPlaceholder ? 'bg-slate-200 text-slate-600' : 'bg-violet-600 hover:bg-violet-700 text-white shadow-sm'}">
-              เปิดใช้งาน ↗
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1">${(s.roles || []).map(r => `<span class="text-[11px] text-slate-400">#${escapeHtml(r)}</span>`).join(' ')}</div>
+            <a href="${escapeHtml(s.url)}" ${isPlaceholder ? 'onclick="alert(\'กรุณานำลิงก์จริงมาใส่ใน PORTAL_CONFIG ก่อนใช้งาน\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-semibold rounded-full transition shrink-0 ${isPlaceholder ? 'bg-slate-100 text-slate-500' : 'bg-indigo-50 hover:bg-indigo-950 text-indigo-700 hover:text-white'}">
+              <span>เปิดระบบ</span>
+              <span>↗</span>
             </a>
           </div>
         </article>
@@ -675,7 +681,7 @@
     function renderDocCatPills() {
       const cats = ['ทั้งหมด', 'งบประมาณและแผนงาน', 'แบบฟอร์มดาวน์โหลด', 'ระเบียบ/หนังสือสั่งการ', 'เผยแพร่ความรู้/คู่มือ'];
       document.getElementById('docCatPills').innerHTML = cats.map(c => `
-        <button onclick="selectedDocCat='${c}'; renderDocCatPills(); renderDocs();" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${selectedDocCat === c ? 'bg-violet-600 text-white border-violet-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+        <button onclick="selectedDocCat='${c}'; renderDocCatPills(); renderDocs();" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${selectedDocCat === c ? 'bg-indigo-950 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
           ${c}
         </button>
       `).join('');
@@ -692,20 +698,20 @@
       document.getElementById('docsGrid').innerHTML = list.map(d => {
         const isPlaceholder = !d.viewUrl || d.viewUrl === '#';
         return `
-          <article class="glass-card card-hover rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
+          <article class="bg-white card-lift rounded-2xl p-6 border border-slate-200/90 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">${escapeHtml(d.category)}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">${escapeHtml(d.fileType || 'FILE')}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(d.category)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">${escapeHtml(d.fileType || 'FILE')}</span>
               </div>
-              <h3 class="text-[15px] font-bold text-slate-900 leading-snug">${escapeHtml(d.title)}</h3>
-              <p class="font-sarabun text-xs sm:text-sm text-slate-500">${escapeHtml(d.desc)}</p>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(d.title)}</h3>
+              <p class="font-sarabun text-sm text-slate-500 leading-relaxed">${escapeHtml(d.desc)}</p>
             </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-400">${escapeHtml(d.date || '')}</span>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-400">${escapeHtml(d.date || '')}</span>
               <div class="flex items-center gap-2">
-                <a href="${escapeHtml(d.viewUrl)}" ${isPlaceholder ? 'onclick="alert(\'เอกสารตัวอย่าง: กรุณาใส่ลิงก์ไฟล์จริงใน PORTAL_CONFIG\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 text-xs font-medium text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-xl transition">เปิดดู</a>
-                <a href="${escapeHtml(d.downloadUrl || d.viewUrl)}" ${isPlaceholder ? 'onclick="alert(\'เอกสารตัวอย่าง: กรุณาใส่ลิงก์ไฟล์จริงใน PORTAL_CONFIG\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-900 hover:bg-indigo-800 rounded-xl transition">ดาวน์โหลด</a>
+                <a href="${escapeHtml(d.viewUrl)}" ${isPlaceholder ? 'onclick="alert(\'เอกสารตัวอย่าง: กรุณาใส่ลิงก์ไฟล์จริงใน PORTAL_CONFIG\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full transition">เปิดดู</a>
+                <a href="${escapeHtml(d.downloadUrl || d.viewUrl)}" ${isPlaceholder ? 'onclick="alert(\'เอกสารตัวอย่าง: กรุณาใส่ลิงก์ไฟล์จริงใน PORTAL_CONFIG\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-950 hover:bg-indigo-800 rounded-full transition">ดาวน์โหลด</a>
               </div>
             </div>
           </article>
@@ -716,15 +722,15 @@
     // --- Missions ---
     function renderMissions() {
       document.getElementById('missionsGrid').innerHTML = PORTAL_CONFIG.missions.map(m => {
-        const badgeCls = COLOR_MAP[m.color] || COLOR_MAP.violet;
+        const badgeCls = COLOR_MAP[m.color] || COLOR_MAP.indigo;
         return `
-          <article class="glass-card rounded-3xl p-6 border border-white shadow-md shadow-indigo-950/5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-slate-900">${escapeHtml(m.dept)}</h3>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${badgeCls}">${escapeHtml(m.sub)}</span>
+          <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">${escapeHtml(m.dept)}</h3>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full ${badgeCls}">${escapeHtml(m.sub)}</span>
             </div>
-            <ul class="space-y-2 text-sm text-slate-600 font-sarabun">
-              ${m.items.map(it => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-500 mt-2 shrink-0"></span><span>${escapeHtml(it)}</span></li>`).join('')}
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 font-sarabun">
+              ${m.items.map(it => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2.5 shrink-0"></span><span>${escapeHtml(it)}</span></li>`).join('')}
             </ul>
           </article>
         `;
@@ -735,7 +741,7 @@
     function renderStaffPills() {
       const depts = ['ทั้งหมด', ...new Set(PORTAL_CONFIG.staff.filter(s => !s.isExec).map(s => s.dept))];
       document.getElementById('staffDeptPills').innerHTML = depts.map(d => `
-        <button onclick="selectedStaffDept='${d}'; renderStaffPills(); renderStaff();" class="px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${selectedStaffDept === d ? 'bg-indigo-950 text-white border-indigo-950' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+        <button onclick="selectedStaffDept='${d}'; renderStaffPills(); renderStaff();" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${selectedStaffDept === d ? 'bg-indigo-950 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
           ${escapeHtml(d)}
         </button>
       `).join('');
@@ -743,16 +749,16 @@
 
     function staffCardHtml(p) {
       const avatar = p.photo
-        ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0">`
-        : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-100 to-indigo-100 text-indigo-700 font-bold text-xl flex items-center justify-center shrink-0">${escapeHtml(p.name.charAt(0))}</div>`;
+        ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0">`
+        : `<div class="w-14 h-14 rounded-2xl bg-slate-100 text-indigo-800 font-bold text-lg flex items-center justify-center shrink-0">${escapeHtml(p.name.charAt(0))}</div>`;
       return `
-        <article class="glass-card rounded-2xl p-4 border border-slate-200/80 flex items-start gap-3.5">
+        <article class="bg-white rounded-2xl p-5 border border-slate-200/90 flex items-start gap-4 card-lift">
           ${avatar}
           <div class="min-w-0">
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">${escapeHtml(p.dept)}</span>
-            <h4 class="text-sm font-bold text-slate-900 mt-1.5 leading-snug">${escapeHtml(p.name)}</h4>
-            <p class="text-xs font-medium text-indigo-700 mt-0.5">${escapeHtml(p.position)}</p>
-            <p class="font-sarabun text-xs text-slate-500 mt-1">${escapeHtml(p.duty)}</p>
+            <span class="text-[11px] font-semibold text-indigo-700">${escapeHtml(p.dept)}</span>
+            <h4 class="text-sm font-bold text-slate-900 mt-0.5 leading-snug">${escapeHtml(p.name)}</h4>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">${escapeHtml(p.position)}</p>
+            <p class="font-sarabun text-xs text-slate-500 mt-2 leading-relaxed">${escapeHtml(p.duty)}</p>
           </div>
         </article>
       `;

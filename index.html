@@ -7,79 +7,104 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Prompt', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
+    body { font-family: 'Prompt', sans-serif; background-color: #f8f7fc; color: #1e1b4b; }
     .font-sarabun { font-family: 'Sarabun', sans-serif; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    .hero-bg {
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.10) 0px, transparent 48%),
-        radial-gradient(at 12% 88%, rgba(245, 158, 11, 0.08) 0px, transparent 45%);
-    }
-    .card-lift {
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .card-lift:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.08);
-      border-color: #c7d2fe;
-    }
+    .card-lift { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .card-lift:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -12px rgba(49, 46, 129, 0.14); border-color: #c4b5fd; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .dropdown-panel { display: none; }
+    .dropdown-wrap:hover .dropdown-panel, .dropdown-wrap:focus-within .dropdown-panel { display: block; }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+<body class="antialiased min-h-screen flex flex-col">
 
-  <!-- ==================== STICKY CLEAN NAVBAR ==================== -->
-  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80">
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <div class="bg-[#180c30] text-purple-100/90 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-4 truncate">
+        <span id="topPhone" class="truncate"></span>
+        <span class="hidden md:inline text-purple-300/50">|</span>
+        <span class="hidden md:inline text-amber-300 font-medium">เทศบาลนครสุราษฎร์ธานี</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="switchTab('docs')" class="hover:text-amber-300 transition cursor-pointer">ดาวน์โหลดเอกสาร</button>
+        <span class="text-white/25">•</span>
+        <button onclick="switchTab('contact')" class="hover:text-amber-300 transition cursor-pointer">ติดต่อเรา</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER & DROPDOWN NAV ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Brand -->
       <button onclick="switchTab('home')" class="flex items-center gap-3 text-left cursor-pointer group">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-50 p-1 border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:border-indigo-300 transition">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white p-1 border border-purple-200/80 shadow-sm flex items-center justify-center shrink-0 group-hover:border-amber-400 transition">
           <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="ตราสัญลักษณ์สำนักการศึกษา" class="w-full h-full object-contain" onerror="this.style.display='none'">
         </div>
         <div>
-          <p class="text-sm sm:text-base font-bold text-slate-900 leading-tight">สำนักการศึกษา</p>
-          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">เทศบาลนครสุราษฎร์ธานี</p>
+          <p class="text-sm sm:text-base font-bold text-[#241345] leading-tight">สำนักการศึกษา</p>
+          <p class="text-[11px] text-slate-500 font-medium">เทศบาลนครสุราษฎร์ธานี • Bureau of Education</p>
         </div>
       </button>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
-        <button id="navHome" onclick="switchTab('home')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">หน้าแรก</button>
-        <button id="navSystems" onclick="switchTab('systems')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">ระบบดิจิทัล</button>
-        <button id="navDocs" onclick="switchTab('docs')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">คลังเอกสาร</button>
-        <button id="navMissions" onclick="switchTab('missions')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">โครงสร้างและภารกิจ</button>
-        <button id="navStaff" onclick="switchTab('staff')" class="px-4 py-1.5 text-xs xl:text-sm rounded-full transition cursor-pointer">บุคลากร</button>
+      <!-- Desktop Dropdown Nav -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-700">
+        <button onclick="switchTab('home')" class="px-3 py-2 rounded-xl hover:bg-purple-50 hover:text-[#241345] transition cursor-pointer">หน้าแรก</button>
+
+        <div class="relative dropdown-wrap">
+          <button onclick="switchTab('missions')" class="px-3 py-2 rounded-xl hover:bg-purple-50 hover:text-[#241345] transition cursor-pointer inline-flex items-center gap-1">
+            <span>เกี่ยวกับเรา</span>
+            <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-panel absolute left-0 top-full pt-1 w-60 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-purple-100 p-2 space-y-0.5">
+              <button onclick="switchTab('missions')" class="w-full text-left px-3.5 py-2 text-xs rounded-xl hover:bg-purple-50 text-slate-700 cursor-pointer">โครงสร้างและภารกิจ 3 ฝ่าย</button>
+              <button onclick="switchTab('schools')" class="w-full text-left px-3.5 py-2 text-xs rounded-xl hover:bg-purple-50 text-slate-700 cursor-pointer">สถานศึกษาในสังกัด (8 แห่ง)</button>
+              <button onclick="switchTab('staff')" class="w-full text-left px-3.5 py-2 text-xs rounded-xl hover:bg-purple-50 text-slate-700 cursor-pointer">ทำเนียบบุคลากร</button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="switchTab('schools')" class="px-3 py-2 rounded-xl hover:bg-purple-50 hover:text-[#241345] transition cursor-pointer">สถานศึกษา</button>
+        <button onclick="switchTab('news')" class="px-3 py-2 rounded-xl hover:bg-purple-50 hover:text-[#241345] transition cursor-pointer">ข่าวสาร</button>
+
+        <div class="relative dropdown-wrap">
+          <button onclick="switchTab('systems')" class="px-3 py-2 rounded-xl hover:bg-purple-50 hover:text-[#241345] transition cursor-pointer inline-flex items-center gap-1">
+            <span>ระบบสารสนเทศ</span>
+            <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-panel absolute right-0 top-full pt-1 w-64 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-purple-100 p-2 space-y-0.5">
+              <button onclick="switchTab('systems')" class="w-full text-left px-3.5 py-2 text-xs rounded-xl hover:bg-purple-50 text-slate-700 cursor-pointer">รวมระบบดิจิทัลและแบบฟอร์ม</button>
+              <button onclick="switchTab('docs')" class="w-full text-left px-3.5 py-2 text-xs rounded-xl hover:bg-purple-50 text-slate-700 cursor-pointer">คลังเอกสารและดาวน์โหลด</button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="switchTab('staff')" class="px-3 py-2 rounded-xl hover:bg-purple-50 hover:text-[#241345] transition cursor-pointer">บุคลากร</button>
+        <button onclick="switchTab('contact')" class="ml-1 px-4 py-2 rounded-xl bg-[#241345] hover:bg-[#361d66] text-amber-300 font-semibold transition cursor-pointer">ติดต่อเรา</button>
       </nav>
 
-      <!-- Quick CTA (Desktop) -->
-      <div class="hidden lg:flex items-center gap-2">
-        <button onclick="switchTab('systems')" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full shadow-sm transition cursor-pointer">
-          <span>บริการออนไลน์</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button onclick="toggleMobileMenu()" aria-label="เปิดเมนู" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+      <!-- Mobile Button -->
+      <button onclick="toggleMobileMenu()" aria-label="เปิดเมนู" class="lg:hidden p-2 rounded-xl border border-purple-200 text-[#241345] cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
 
-    <!-- Mobile Dropdown -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
-      <button id="mNavHome" onclick="switchTab('home')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">หน้าแรก</button>
-      <button id="mNavSystems" onclick="switchTab('systems')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">ระบบดิจิทัล</button>
-      <button id="mNavDocs" onclick="switchTab('docs')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">คลังเอกสารและเผยแพร่</button>
-      <button id="mNavMissions" onclick="switchTab('missions')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">โครงสร้างและภารกิจ</button>
-      <button id="mNavStaff" onclick="switchTab('staff')" class="w-full text-left px-4 py-2.5 text-sm rounded-xl transition cursor-pointer">ทำเนียบบุคลากร</button>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-purple-100 bg-white px-4 py-3 space-y-1 text-sm">
+      <button onclick="switchTab('home')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-purple-50 cursor-pointer">หน้าแรก</button>
+      <button onclick="switchTab('missions')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-purple-50 cursor-pointer">โครงสร้างและภารกิจ</button>
+      <button onclick="switchTab('schools')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-purple-50 cursor-pointer">สถานศึกษาในสังกัด (8 แห่ง)</button>
+      <button onclick="switchTab('news')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-purple-50 cursor-pointer">ข่าวสารและกิจกรรม</button>
+      <button onclick="switchTab('systems')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-purple-50 cursor-pointer">ระบบสารสนเทศ</button>
+      <button onclick="switchTab('docs')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-purple-50 cursor-pointer">คลังเอกสารและเผยแพร่</button>
+      <button onclick="switchTab('staff')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-purple-50 cursor-pointer">ทำเนียบบุคลากร</button>
+      <button onclick="switchTab('contact')" class="w-full text-left px-3 py-2 rounded-xl bg-purple-50 text-[#241345] font-semibold cursor-pointer">ติดต่อเรา</button>
     </div>
   </header>
 
@@ -87,702 +112,392 @@
 
     <!-- ==================== PAGE 1: HOME ==================== -->
     <div id="pageHome">
-      <!-- Modern Light Hero + Bento Overview -->
-      <section class="hero-bg border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-            <!-- Left: Editorial Intro -->
-            <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-semibold">
-                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                <span>Bureau of Education • Surat Thani City Municipality</span>
-              </div>
-
-              <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.2]">
-                สำนักการศึกษา<br>
-                <span class="bg-gradient-to-r from-indigo-700 via-violet-700 to-amber-600 bg-clip-text text-transparent">เทศบาลนครสุราษฎร์ธานี</span>
-              </h1>
-
-              <p id="homeVision" class="font-sarabun text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl"></p>
-
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button onclick="switchTab('systems')" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full shadow-md shadow-indigo-950/15 transition cursor-pointer">
-                  <span>เข้าสู่ระบบดิจิทัล</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <button onclick="switchTab('docs')" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-full transition cursor-pointer">
-                  <span>คลังเอกสารดาวน์โหลด</span>
-                </button>
+      <!-- Hero Slide Banner -->
+      <section class="relative bg-gradient-to-br from-[#1b0d36] via-[#2d1659] to-[#1e3a8a] text-white overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400/15 blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-24 sm:pt-16 sm:pb-28 relative">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <span id="heroTag" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold"></span>
+              <h1 id="heroTitle" class="text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight"></h1>
+              <p id="heroDesc" class="font-sarabun text-sm sm:text-lg text-purple-100/90 max-w-2xl leading-relaxed"></p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button onclick="switchTab('systems')" class="px-6 py-3 text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-[#1b0d36] rounded-xl shadow-lg transition cursor-pointer">เข้าสู่ระบบสารสนเทศ</button>
+                <button onclick="switchTab('docs')" class="px-6 py-3 text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 rounded-xl transition cursor-pointer">ดาวน์โหลดเอกสาร</button>
               </div>
             </div>
-
-            <!-- Right: Bento Summary Grid -->
-            <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
-              <div onclick="switchTab('missions')" class="col-span-2 bg-gradient-to-br from-indigo-950 to-slate-900 text-white rounded-3xl p-6 shadow-xl shadow-indigo-950/10 cursor-pointer group">
-                <div class="flex items-start justify-between gap-3">
-                  <div>
-                    <span class="text-[11px] font-medium text-amber-300 uppercase tracking-wider">สถานศึกษาในสังกัด</span>
-                    <p class="text-3xl font-bold mt-1 tabular-nums">8 <span class="text-sm font-normal text-indigo-200">แห่ง</span></p>
-                    <p class="text-xs text-indigo-200/90 mt-1">โรงเรียนเทศบาล 5 แห่ง • ศูนย์พัฒนาเด็กเล็ก 3 แห่ง</p>
-                  </div>
-                  <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 p-2 flex items-center justify-center shrink-0">
-                    <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="โลโก้" class="w-full h-full object-contain" onerror="this.style.display='none'">
-                  </div>
+            <div class="lg:col-span-4 flex lg:justify-end">
+              <div class="w-full max-w-xs rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md p-6 text-center space-y-3">
+                <div class="w-24 h-24 mx-auto rounded-2xl bg-white p-2 shadow-lg ring-4 ring-amber-300/40 flex items-center justify-center">
+                  <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="โลโก้" class="w-full h-full object-contain" onerror="this.style.display='none'">
                 </div>
-              </div>
-
-              <div onclick="switchTab('systems')" class="bg-white rounded-3xl p-5 border border-slate-200/90 card-lift cursor-pointer">
-                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-3">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-                <p class="text-2xl font-bold text-slate-900 tabular-nums"><span id="statSysCount">-</span> <span class="text-xs font-normal text-slate-500">ระบบ</span></p>
-                <p class="text-xs text-slate-500 mt-0.5">บริการดิจิทัลออนไลน์</p>
-              </div>
-
-              <div onclick="switchTab('docs')" class="bg-white rounded-3xl p-5 border border-slate-200/90 card-lift cursor-pointer">
-                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                </div>
-                <p class="text-2xl font-bold text-slate-900 tabular-nums"><span id="statDocCount">-</span> <span class="text-xs font-normal text-slate-500">รายการ</span></p>
-                <p class="text-xs text-slate-500 mt-0.5">คลังเอกสารและคู่มือ</p>
+                <p class="text-sm font-bold text-amber-200">สำนักการศึกษา</p>
+                <p class="text-xs text-purple-100/80">เทศบาลนครสุราษฎร์ธานี</p>
               </div>
             </div>
+          </div>
 
+          <!-- Slide Controls -->
+          <div class="flex items-center gap-2 mt-8">
+            <button onclick="prevSlide()" aria-label="สไลด์ก่อนหน้า" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center cursor-pointer">‹</button>
+            <button onclick="nextSlide()" aria-label="สไลด์ถัดไป" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center cursor-pointer">›</button>
+            <div id="slideDots" class="flex items-center gap-1.5 ml-2"></div>
           </div>
         </div>
       </section>
 
-      <!-- Home Sections -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
-
-        <!-- Section 1: Featured Digital Services -->
-        <section class="space-y-6">
-          <div class="flex items-end justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Digital Services</p>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">ระบบบริการดิจิทัลหลัก</h2>
-            </div>
-            <button onclick="switchTab('systems')" class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer shrink-0">
-              <span>ดูทุกระบบ</span>
-              <span>→</span>
-            </button>
+      <!-- Floating Quick Search Box -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-12 relative z-20">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xl shadow-indigo-950/10 border border-purple-100 space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="text-slate-500">ค้นหาข้อมูลได้รวดเร็ว:</span>
+            <button id="modeSite" onclick="setSearchMode('site')" class="px-3 py-1 rounded-full bg-[#241345] text-amber-300 cursor-pointer">ระบบและข้อมูลเว็บไซต์</button>
+            <button id="modeDocs" onclick="setSearchMode('docs')" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-purple-50 cursor-pointer">ไฟล์เอกสาร</button>
           </div>
-          <div id="homeFeaturedGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+          <form onsubmit="runHomeSearch(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="homeSearchInput" type="text" placeholder="พิมพ์คำค้นหา เช่น งบประมาณ 2570, สถิติ, คุมวัสดุ, เทศบัญญัติ..." class="flex-1 px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-[#241345]">
+            <button type="submit" class="px-6 py-3 text-sm font-semibold bg-[#241345] hover:bg-[#361d66] text-amber-300 rounded-xl transition cursor-pointer shrink-0">ค้นหา</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-14">
+
+        <!-- 4 Highlight Cards (Structure & Schools) -->
+        <section class="space-y-5">
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Core Divisions</p>
+              <h2 class="text-xl sm:text-2xl font-bold text-[#241345]">ภารกิจหลักและสถานศึกษาในสังกัด</h2>
+            </div>
+            <button onclick="switchTab('missions')" class="text-xs sm:text-sm font-semibold text-purple-800 hover:underline cursor-pointer">ดูทั้งหมด →</button>
+          </div>
+          <div id="homeHighlightGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </section>
 
-        <!-- Section 2: News & Announcements -->
-        <section class="space-y-6">
-          <div>
-            <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">News & Updates</p>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">ข่าวประชาสัมพันธ์และประกาศ</h2>
+        <!-- News & Events -->
+        <section class="space-y-5">
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">News & Events</p>
+              <h2 class="text-xl sm:text-2xl font-bold text-[#241345]">ข่าวสารและกิจกรรม</h2>
+            </div>
+            <button onclick="switchTab('news')" class="text-xs sm:text-sm font-semibold text-purple-800 hover:underline cursor-pointer">ดูทั้งหมด →</button>
           </div>
           <div id="homeNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- Section 3: Contact Banner -->
-        <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 space-y-3">
-              <span class="inline-block text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">ติดต่อสำนักการศึกษา</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900">เทศบาลนครสุราษฎร์ธานี</h2>
-              <p id="contactAddress" class="font-sarabun text-sm sm:text-base text-slate-600 leading-relaxed"></p>
-              <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-700">
-                <span id="contactPhone" class="inline-flex items-center gap-1.5"></span>
-                <span id="contactHours" class="inline-flex items-center gap-1.5"></span>
-              </div>
+        <!-- Stats Strip -->
+        <section class="rounded-3xl bg-gradient-to-r from-[#241345] via-[#311b63] to-[#1e3a8a] text-white p-7 sm:p-10 shadow-lg">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center tabular-nums">
+            <div>
+              <p class="text-3xl sm:text-4xl font-bold text-amber-300">8</p>
+              <p class="text-xs sm:text-sm text-purple-100 mt-1">สถานศึกษาในสังกัด</p>
             </div>
-            <div id="contactActions" class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3"></div>
+            <div>
+              <p class="text-3xl sm:text-4xl font-bold text-amber-300">5 + 3</p>
+              <p class="text-xs sm:text-sm text-purple-100 mt-1">โรงเรียนเทศบาล • ศพด.</p>
+            </div>
+            <div>
+              <p id="homeSysStat" class="text-3xl sm:text-4xl font-bold text-amber-300">-</p>
+              <p class="text-xs sm:text-sm text-purple-100 mt-1">ระบบสารสนเทศ</p>
+            </div>
+            <div>
+              <p id="homeDocStat" class="text-3xl sm:text-4xl font-bold text-amber-300">-</p>
+              <p class="text-xs sm:text-sm text-purple-100 mt-1">เอกสารและคู่มือ</p>
+            </div>
           </div>
         </section>
 
-      </div>
-    </div>
+        <!-- Documents Table Preview + Systems Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <section class="lg:col-span-6 bg-white rounded-3xl p-6 border border-purple-100 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base sm:text-lg font-bold text-[#241345]">ดาวน์โหลดเอกสารล่าสุด</h2>
+              <button onclick="switchTab('docs')" class="text-xs font-semibold text-purple-800 hover:underline cursor-pointer">ดูทั้งหมด →</button>
+            </div>
+            <div id="homeDocsList" class="divide-y divide-slate-100"></div>
+          </section>
 
-    <!-- ==================== SUB-PAGE HEADER (Clean Light) ==================== -->
-    <div id="subPageBanner" class="hidden bg-white border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <p id="subBannerBadge" class="text-xs font-semibold text-indigo-600 uppercase tracking-wider"></p>
-        <h1 id="subBannerTitle" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5"></h1>
-        <p id="subBannerDesc" class="font-sarabun text-sm sm:text-base text-slate-500 mt-1.5 max-w-2xl"></p>
-      </div>
-    </div>
-
-    <!-- ==================== PAGE 2: DIGITAL SYSTEMS ==================== -->
-    <section id="pageSystems" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="relative flex-1 max-w-md">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input id="sysSearch" oninput="renderSystems()" type="text" placeholder="ค้นหาชื่อระบบหรือแบบฟอร์ม..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
+          <section class="lg:col-span-6 bg-white rounded-3xl p-6 border border-purple-100 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base sm:text-lg font-bold text-[#241345]">ระบบสารสนเทศสำคัญ</h2>
+              <button onclick="switchTab('systems')" class="text-xs font-semibold text-purple-800 hover:underline cursor-pointer">ดูทั้งหมด →</button>
+            </div>
+            <div id="homeSystemsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </section>
         </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== SUB-PAGE BANNER ==================== -->
+    <div id="subBanner" class="hidden bg-gradient-to-r from-[#241345] via-[#311b63] to-[#1e3a8a] text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <span id="subBadge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30"></span>
+        <h1 id="subTitle" class="text-2xl sm:text-3xl font-bold mt-2"></h1>
+        <p id="subDesc" class="font-sarabun text-sm text-purple-100/85 mt-1"></p>
+      </div>
+    </div>
+
+    <!-- ==================== SUB-PAGES ==================== -->
+    <section id="pageSystems" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+      <div class="bg-white rounded-2xl p-4 border border-purple-100 flex flex-wrap items-center justify-between gap-3">
+        <input id="sysSearch" oninput="renderSystems()" type="text" placeholder="ค้นหาระบบหรือแบบฟอร์ม..." class="flex-1 min-w-[220px] px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
         <div id="rolePills" class="flex flex-wrap gap-1.5"></div>
       </div>
-
-      <div id="featuredWrap" class="space-y-4">
-        <h2 class="text-sm font-bold text-slate-800">ระบบหลักที่ใช้งานประจำ</h2>
-        <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </div>
-
-      <div id="otherWrap" class="space-y-4">
-        <h2 class="text-sm font-bold text-slate-800">ระบบงานและแบบฟอร์มอื่นๆ</h2>
-        <div id="otherGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </div>
-
-      <div id="sysEmpty" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 text-sm">ไม่พบระบบที่ตรงกับคำค้นหา</div>
+      <div id="systemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- ==================== PAGE 3: DOCUMENTS & KNOWLEDGE ==================== -->
-    <section id="pageDocs" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4">
-        <div class="relative max-w-md">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input id="docSearch" oninput="renderDocs()" type="text" placeholder="ค้นหาชื่อเอกสาร, แบบฟอร์ม หรือคู่มือ..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition">
-        </div>
+    <section id="pageDocs" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+      <div class="bg-white rounded-2xl p-4 border border-purple-100 space-y-3">
+        <input id="docSearch" oninput="renderDocs()" type="text" placeholder="ค้นหาชื่อเอกสารหรือคู่มือ..." class="w-full max-w-md px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
         <div id="docCatPills" class="flex flex-wrap gap-1.5"></div>
       </div>
-
       <div id="docsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      <div id="docsEmpty" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 text-sm">ไม่พบเอกสารที่ตรงกับเงื่อนไข</div>
     </section>
 
-    <!-- ==================== PAGE 4: STRUCTURE & MISSIONS ==================== -->
-    <section id="pageMissions" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <section id="pageNews" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section id="pageSchools" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div class="space-y-3">
+        <h2 class="text-base font-bold text-[#241345]">โรงเรียนเทศบาลในสังกัด (5 แห่ง)</h2>
+        <div id="schoolListGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+      <div class="space-y-3">
+        <h2 class="text-base font-bold text-[#241345]">ศูนย์พัฒนาเด็กเล็กในสังกัด (3 แห่ง)</h2>
+        <div id="ecdListGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <section id="pageMissions" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8">
       <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- ==================== PAGE 5: PERSONNEL DIRECTORY ==================== -->
-    <section id="pageStaff" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span class="text-xs sm:text-sm font-semibold text-slate-700">เลือกดูตามฝ่าย/ส่วนงาน</span>
-        <div id="staffDeptPills" class="flex flex-wrap gap-1.5"></div>
-      </div>
+    <section id="pageStaff" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div id="staffDeptPills" class="bg-white rounded-2xl p-4 border border-purple-100 flex flex-wrap gap-1.5"></div>
+      <div id="staffGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
 
-      <div id="execWrap" class="space-y-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700">ผู้บริหารสำนักการศึกษา</h3>
-        <div id="execGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </div>
-
-      <div id="teamWrap" class="space-y-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">บุคลากรและเจ้าหน้าที่</h3>
-        <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    <section id="pageContact" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div class="bg-white rounded-3xl p-8 border border-purple-100 shadow-sm space-y-4">
+        <h2 class="text-xl font-bold text-[#241345]">สำนักการศึกษา เทศบาลนครสุราษฎร์ธานี</h2>
+        <p id="contactAddress" class="font-sarabun text-slate-600"></p>
+        <p id="contactPhone" class="text-sm text-slate-700"></p>
+        <p id="contactHours" class="text-sm text-slate-700"></p>
+        <div id="contactBtns" class="flex flex-wrap gap-3 pt-2"></div>
       </div>
     </section>
 
   </main>
 
   <!-- ==================== NEWS MODAL ==================== -->
-  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='newsModal') closeNewsModal()">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200">
-      <div class="p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='newsModal') closeNewsModal()">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden border border-purple-100">
+      <div class="px-6 py-4 bg-[#241345] text-white flex items-start justify-between gap-3">
         <div>
-          <span id="nmTag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700"></span>
-          <h3 id="nmTitle" class="text-lg font-bold text-slate-900 mt-2 leading-snug"></h3>
-          <p id="nmDate" class="text-xs text-slate-400 mt-1"></p>
+          <span id="nmTag" class="text-[11px] bg-amber-400/20 text-amber-200 px-2.5 py-0.5 rounded-full"></span>
+          <h3 id="nmTitle" class="text-lg font-bold mt-2"></h3>
+          <p id="nmDate" class="text-xs text-purple-200/80 mt-1"></p>
         </div>
-        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-white/15 cursor-pointer">✕</button>
       </div>
-      <div class="p-6 space-y-5">
-        <p id="nmBody" class="font-sarabun text-base text-slate-600 leading-relaxed whitespace-pre-line"></p>
+      <div class="p-6 space-y-4">
+        <p id="nmBody" class="font-sarabun text-slate-700 leading-relaxed whitespace-pre-line"></p>
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-          <a id="nmLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 text-xs sm:text-sm font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full">เปิดลิงก์รายละเอียด ↗</a>
-          <button onclick="closeNewsModal()" class="px-4 py-2 text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full cursor-pointer">ปิด</button>
+          <a id="nmLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 text-xs font-semibold bg-[#241345] text-amber-300 rounded-xl">เปิดลิงก์ ↗</a>
+          <button onclick="closeNewsModal()" class="px-4 py-2 text-xs font-medium bg-slate-100 rounded-xl cursor-pointer">ปิด</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="mt-auto border-t border-slate-200 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-slate-50 p-1 border border-slate-200 shrink-0 hidden sm:flex items-center justify-center">
-          <img src="https://lh3.googleusercontent.com/d/1Pcmx-JtPyuzphovXxg-EqFqlLh1OL1Is" alt="โลโก้" class="w-full h-full object-contain" onerror="this.style.display='none'">
-        </div>
-        <div>
-          <p class="text-xs font-semibold text-slate-700">พัฒนาและดูแลระบบโดย งานบริการข้อมูล สถิติ ช่วยเหลือให้คำแนะนำทางวิชาการ</p>
-          <p class="text-[11px] text-slate-500 mt-0.5">ฝ่ายวิชาการ ส่วนบริหารการศึกษา สำนักการศึกษา เทศบาลนครสุราษฎร์ธานี</p>
-        </div>
+  <footer class="mt-auto bg-[#180c30] text-purple-100 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-xs sm:text-sm font-semibold text-amber-300">สำนักการศึกษา เทศบาลนครสุราษฎร์ธานี</p>
+        <p class="text-xs text-purple-200/80 mt-0.5">พัฒนาและดูแลระบบโดย งานบริการข้อมูล สถิติ ช่วยเหลือให้คำแนะนำทางวิชาการ ฝ่ายวิชาการ</p>
       </div>
-      <div id="lastUpdatedTxt" class="text-[11px] text-slate-400"></div>
+      <p id="footerUpdated" class="text-xs text-purple-300/70"></p>
     </div>
   </footer>
 
   <script>
-    // =========================================================================
-    //  PORTAL_CONFIG : แก้ไข เพิ่ม ลบ ข้อมูลทั้งหมดของเว็บไซต์ได้ที่นี่จุดเดียว
-    // =========================================================================
     const PORTAL_CONFIG = {
       lastUpdated: 'อัปเดตล่าสุด: ธันวาคม 2569',
-      vision: 'มุ่งมั่นพัฒนาคุณภาพการศึกษา ส่งเสริมศาสนา ศิลปวัฒนธรรม กีฬา นันทนาการ และยกระดับการบริหารจัดการด้วยระบบข้อมูลดิจิทัลอย่างโปร่งใสและทันสมัย เพื่อประชาชนและสถานศึกษาในสังกัด',
-
       contact: {
         address: 'สำนักงานเทศบาลนครสุราษฎร์ธานี เลขที่ 233 ถนนหน้าเมือง ตำบลตลาด อำเภอเมืองสุราษฎร์ธานี จังหวัดสุราษฎร์ธานี 84000',
-        phone: '077-282-xxx (ต่อ สำนักการศึกษา)',
+        phone: 'โทร. 077-282-xxx (ต่อ สำนักการศึกษา)',
         hours: 'จันทร์ – ศุกร์ เวลา 08.30 – 16.30 น.',
         mapUrl: 'https://maps.google.com/?q=เทศบาลนครสุราษฎร์ธานี',
         facebookUrl: ''
       },
-
-      news: [
-        {
-          tag: 'ระบบดิจิทัล',
-          date: 'ธันวาคม 2569',
-          title: 'เปิดใช้งานระบบข้อมูลเทศบัญญัติและติดตามผลงบประมาณ ปี 2570',
-          summary: 'สำนักการศึกษาเปิดใช้งานระบบค้นหาเทศบัญญัติฯ และบันทึกผลเบิกจ่ายรายไตรมาส เพื่ออำนวยความสะดวกแก่ผู้บริหารและเจ้าหน้าที่ทุกฝ่าย',
-          detail: 'งานบริการข้อมูล สถิติฯ ฝ่ายวิชาการ ได้พัฒนาระบบข้อมูลเทศบัญญัติงบประมาณรายจ่าย ประจำปีงบประมาณ พ.ศ. 2570 เพื่อใช้ติดตามผลการดำเนินงาน ยอดโอนเปลี่ยนแปลง และการเบิกจ่ายรายไตรมาส รวมถึงรองรับการคัดลอกข้อความอ้างอิงสำหรับจัดทำบันทึกข้อความ',
-          url: ''
-        },
-        {
-          tag: 'ข้อมูลสถิติ',
-          date: 'ปีงบประมาณ 2570',
-          title: 'แนวทางการจัดเก็บข้อมูลสถิติพื้นฐานสถานศึกษาในสังกัด 8 แห่ง',
-          summary: 'ขอความร่วมมือโรงเรียนเทศบาล 5 แห่ง และศูนย์พัฒนาเด็กเล็ก 3 แห่ง รายงานข้อมูลสถิติพื้นฐานผ่านระบบออนไลน์ตามรอบปฏิทิน',
-          detail: 'เพื่อให้การจัดทำฐานข้อมูลสถิติทางการศึกษาของเทศบาลนครสุราษฎร์ธานีเป็นปัจจุบันและถูกต้องครบถ้วน ขอให้สถานศึกษาในสังกัดดำเนินการกรอกข้อมูลชุดที่ 1 ผ่านช่องทางระบบดิจิทัลบนเว็บไซต์นี้',
-          url: ''
-        },
-        {
-          tag: 'เอกสารเผยแพร่',
-          date: 'ปีงบประมาณ 2570',
-          title: 'เผยแพร่เล่มเทศบัญญัติงบประมาณรายจ่าย พ.ศ. 2570 (ฉบับจริง PDF)',
-          summary: 'สามารถเปิดดูและดาวน์โหลดเล่มเทศบัญญัติงบประมาณรายจ่ายฉบับประกาศใช้ได้แล้วที่เมนู คลังเอกสาร',
-          detail: 'เจ้าหน้าที่และผู้สนใจสามารถเข้าไปเปิดดูหรือดาวน์โหลดไฟล์ PDF เล่มเทศบัญญัติงบประมาณรายจ่าย ประจำปีงบประมาณ พ.ศ. 2570 ได้โดยตรงจากเมนูคลังเอกสาร',
-          url: 'https://drive.google.com/file/d/1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu/view?usp=drivesdk'
-        }
+      slides: [
+        { tag: 'ปีงบประมาณ พ.ศ. 2570', title: 'ยกระดับการศึกษาและบริการดิจิทัล', desc: 'ศูนย์กลางข้อมูลเทศบัญญัติ สถิติสถานศึกษา 8 แห่ง คลังเอกสาร และระบบติดตามผลของสำนักการศึกษา เทศบาลนครสุราษฎร์ธานี' },
+        { tag: '8 สถานศึกษาในสังกัด', title: 'สร้างโอกาสเรียนรู้คุณภาพอย่างยั่งยืน', desc: 'โรงเรียนเทศบาล 5 แห่ง และศูนย์พัฒนาเด็กเล็ก 3 แห่ง พร้อมระบบสนับสนุนการบริหารจัดการภายใน' }
       ],
-
-      // icon: 'chart' | 'school' | 'box' | 'form' | 'folder'
+      highlights: [
+        { title: 'ฝ่ายวิชาการ', sub: 'หลักสูตร นวัตกรรม และข้อมูลสถิติ', tab: 'missions' },
+        { title: 'ฝ่ายแผนงานและโครงการ', sub: 'แผนพัฒนาฯ งบประมาณ และติดตามผล', tab: 'missions' },
+        { title: 'ฝ่ายส่งเสริมการศึกษาฯ', sub: 'กีฬา ศาสนา วัฒนธรรม และนันทนาการ', tab: 'missions' },
+        { title: 'สถานศึกษา 8 แห่ง', sub: 'โรงเรียน 5 แห่ง • ศพด. 3 แห่ง', tab: 'schools' }
+      ],
+      schools: [
+        { name: 'โรงเรียนเทศบาล 1 (แตงอ่อนเผดิมวิทยา)', type: 'โรงเรียน' },
+        { name: 'โรงเรียนเทศบาล 3 (ตลาดล่าง)', type: 'โรงเรียน' },
+        { name: 'โรงเรียนเทศบาล 4 (วัดโพธาวาส)', type: 'โรงเรียน' },
+        { name: 'โรงเรียนเทศบาล 5', type: 'โรงเรียน' },
+        { name: 'โรงเรียนกีฬาเทศบาลนครสุราษฎร์ธานี', type: 'โรงเรียน' },
+        { name: 'ศูนย์พัฒนาเด็กเล็กโรงเรียนเทศบาล 4', type: 'ศพด.' },
+        { name: 'ศูนย์พัฒนาเด็กเล็กบ้านบางหลา', type: 'ศพด.' },
+        { name: 'ศูนย์พัฒนาเด็กเล็กโรงเรียนวัดโพธิ์นิมิต', type: 'ศพด.' }
+      ],
       systems: [
-        {
-          title: 'ระบบข้อมูลเทศบัญญัติและติดตามผลงบประมาณ',
-          desc: 'แดชบอร์ดภาพรวมงบประมาณ ปี 2570 ค้นหารายการ โอนเปลี่ยนแปลง และบันทึกผลเบิกจ่ายรายไตรมาส',
-          url: '#ใส่ลิงก์เว็บแอปงบประมาณ2570ที่นี่',
-          badge: 'ปีงบ 2570',
-          status: 'ใช้งานจริง',
-          roles: ['ผู้บริหาร', 'เจ้าหน้าที่'],
-          featured: true,
-          color: 'indigo',
-          icon: 'chart'
-        },
-        {
-          title: 'ระบบฐานข้อมูลและแดชบอร์ดสถิติการศึกษา',
-          desc: 'รวบรวมสถิติพื้นฐานสถานศึกษาในสังกัด 8 แห่ง และข้อมูลสถิติภายในสำนักการศึกษา',
-          url: '#ใส่ลิงก์แดชบอร์ดสถิติการศึกษาที่นี่',
-          badge: 'Master Data',
-          status: 'ใช้งานจริง',
-          roles: ['ผู้บริหาร', 'เจ้าหน้าที่', 'สถานศึกษา'],
-          featured: true,
-          color: 'sky',
-          icon: 'school'
-        },
-        {
-          title: 'ระบบคุมวัสดุออนไลน์ (ฝ่ายวิชาการ)',
-          desc: 'ระบบเบิก-จ่าย ตรวจสอบยอดวัสดุคงเหลือ และบันทึกประวัติการใช้วัสดุสำนักงาน',
-          url: 'https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec',
-          badge: 'ฝ่ายวิชาการ',
-          status: 'ใช้งานจริง',
-          roles: ['เจ้าหน้าที่'],
-          featured: true,
-          color: 'emerald',
-          icon: 'box'
-        },
-        {
-          title: 'แบบฟอร์มส่งสถิติพื้นฐานสถานศึกษา 8 แห่ง (ชุดที่ 1)',
-          desc: 'ช่องทางกรอกข้อมูลนักเรียน ครู อาคารสถานที่ และผลสัมฤทธิ์ทางการเรียนของสถานศึกษาในสังกัด',
-          url: '#ใส่ลิงก์แบบฟอร์มชุดที่1ที่นี่',
-          badge: 'สถานศึกษา',
-          status: 'ใช้งานจริง',
-          roles: ['สถานศึกษา', 'เจ้าหน้าที่'],
-          featured: false,
-          color: 'amber',
-          icon: 'form'
-        },
-        {
-          title: 'แบบฟอร์มสถิติภายในสำนักการศึกษา (ชุดที่ 2)',
-          desc: 'บันทึกข้อมูลสถิติภารกิจหลักภายในสำนักการศึกษา (F2-01 ถึง F2-08) ประจำปีงบประมาณ 2570',
-          url: '#ใส่ลิงก์แบบฟอร์มชุดที่2ที่นี่',
-          badge: 'ภายในสำนักฯ',
-          status: 'ใช้งานจริง',
-          roles: ['เจ้าหน้าที่'],
-          featured: false,
-          color: 'violet',
-          icon: 'folder'
-        }
+        { title: 'ระบบข้อมูลเทศบัญญัติฯ 2570', desc: 'แดชบอร์ดงบประมาณและบันทึกผลรายไตรมาส', url: '#ใส่ลิงก์เว็บแอปงบประมาณ2570ที่นี่', roles: ['ผู้บริหาร', 'เจ้าหน้าที่'] },
+        { title: 'แดชบอร์ดสถิติการศึกษา', desc: 'ฐานข้อมูลสถิติสถานศึกษา 8 แห่ง', url: '#ใส่ลิงก์แดชบอร์ดสถิติที่นี่', roles: ['ผู้บริหาร', 'เจ้าหน้าที่', 'สถานศึกษา'] },
+        { title: 'ระบบคุมวัสดุออนไลน์', desc: 'เบิก-จ่าย และตรวจสอบยอดวัสดุคงเหลือ', url: 'https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec', roles: ['เจ้าหน้าที่'] },
+        { title: 'แบบฟอร์มสถิติชุดที่ 1', desc: 'สำหรับสถานศึกษา 8 แห่ง', url: '#ใส่ลิงก์ฟอร์มชุดที่1ที่นี่', roles: ['สถานศึกษา', 'เจ้าหน้าที่'] },
+        { title: 'แบบฟอร์มสถิติชุดที่ 2', desc: 'สำหรับภารกิจภายในสำนักการศึกษา', url: '#ใส่ลิงก์ฟอร์มชุดที่2ที่นี่', roles: ['เจ้าหน้าที่'] }
       ],
-
       documents: [
-        {
-          title: 'เทศบัญญัติงบประมาณรายจ่าย ประจำปีงบประมาณ พ.ศ. 2570 (ฉบับจริง)',
-          desc: 'เล่มเทศบัญญัติงบประมาณรายจ่ายฉบับประกาศใช้ เทศบาลนครสุราษฎร์ธานี',
-          category: 'งบประมาณและแผนงาน',
-          fileType: 'PDF',
-          date: 'ปีงบประมาณ 2570',
-          viewUrl: 'https://drive.google.com/file/d/1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu/view?usp=drivesdk',
-          downloadUrl: 'https://drive.google.com/uc?export=download&id=1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu'
-        },
-        {
-          title: 'คู่มือการใช้งานระบบติดตามผลงบประมาณรายไตรมาส',
-          desc: 'แนวทางการค้นหารายการ การคัดลอกข้อความอ้างอิง และการบันทึกยอดโอน/เบิกจ่ายสำหรับเจ้าหน้าที่',
-          category: 'เผยแพร่ความรู้/คู่มือ',
-          fileType: 'PDF',
-          date: 'ตัวอย่างเอกสาร',
-          viewUrl: '#',
-          downloadUrl: '#'
-        },
-        {
-          title: 'แบบฟอร์มขอรับบริการข้อมูลสถิติทางการศึกษา',
-          desc: 'แบบฟอร์มสำหรับหน่วยงานภายในหรือสถานศึกษาในการขอรับข้อมูลสถิติและเอกสารวิชาการ',
-          category: 'แบบฟอร์มดาวน์โหลด',
-          fileType: 'DOCX',
-          date: 'ตัวอย่างเอกสาร',
-          viewUrl: '#',
-          downloadUrl: '#'
-        },
-        {
-          title: 'รวมหนังสือสั่งการและแนวทางจัดทำงบประมาณด้านการศึกษา (มท)',
-          desc: 'รวบรวมหนังสือกระทรวงมหาดไทยที่เกี่ยวข้องกับการอุดหนุนอาหารกลางวัน นมโรงเรียน และค่าจัดการศึกษา',
-          category: 'ระเบียบ/หนังสือสั่งการ',
-          fileType: 'PDF',
-          date: 'ตัวอย่างเอกสาร',
-          viewUrl: '#',
-          downloadUrl: '#'
-        }
+        { title: 'เทศบัญญัติงบประมาณรายจ่าย พ.ศ. 2570 (ฉบับจริง)', category: 'งบประมาณและแผนงาน', date: 'พ.ศ. 2570', viewUrl: 'https://drive.google.com/file/d/1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu/view?usp=drivesdk', downloadUrl: 'https://drive.google.com/uc?export=download&id=1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu' },
+        { title: 'คู่มือการใช้งานระบบติดตามผลงบประมาณ', category: 'เผยแพร่ความรู้/คู่มือ', date: 'ตัวอย่าง', viewUrl: '#', downloadUrl: '#' },
+        { title: 'แบบฟอร์มขอรับบริการข้อมูลสถิติ', category: 'แบบฟอร์มดาวน์โหลด', date: 'ตัวอย่าง', viewUrl: '#', downloadUrl: '#' }
       ],
-
+      news: [
+        { tag: 'ระบบดิจิทัล', date: 'ธ.ค. 2569', title: 'เปิดใช้งานระบบข้อมูลเทศบัญญัติและติดตามผลงบประมาณ ปี 2570', summary: 'รองรับการค้นหารายการ คัดลอกข้อความอ้างอิง และบันทึกผลรายไตรมาส', detail: 'เปิดใช้งานสำหรับผู้บริหารและเจ้าหน้าที่สำนักการศึกษาเพื่อใช้ประกอบการประชุมและติดตามเบิกจ่าย', url: '' },
+        { tag: 'สถานศึกษา', date: 'ปี 2570', title: 'แจ้งรอบจัดเก็บข้อมูลสถิติพื้นฐานสถานศึกษา 8 แห่ง', summary: 'ขอความร่วมมือโรงเรียนและ ศพด. ในสังกัดกรอกข้อมูลผ่านระบบออนไลน์', detail: 'กรุณาดำเนินการกรอกข้อมูลสถิติพื้นฐานชุดที่ 1 ตามกำหนดเวลาของฝ่ายวิชาการ', url: '' },
+        { tag: 'เอกสารเผยแพร่', date: 'ปี 2570', title: 'เผยแพร่เล่มเทศบัญญัติงบประมาณรายจ่าย พ.ศ. 2570 (PDF)', summary: 'เปิดดูและดาวน์โหลดได้ที่เมนูคลังเอกสาร', detail: 'สามารถกดเปิดดูหรือดาวน์โหลดไฟล์ PDF เล่มจริงได้ทันที', url: 'https://drive.google.com/file/d/1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu/view?usp=drivesdk' }
+      ],
       missions: [
-        {
-          dept: 'ฝ่ายวิชาการ',
-          sub: 'ส่วนบริหารการศึกษา',
-          color: 'indigo',
-          items: [
-            'งานส่งเสริมพัฒนาหลักสูตรและคุณภาพการศึกษาของสถานศึกษาในสังกัด',
-            'งานเทคโนโลยีและนวัตกรรมทางการศึกษา',
-            'งานบริการข้อมูล สถิติ ช่วยเหลือให้คำแนะนำทางวิชาการ และพัฒนาระบบดิจิทัล'
-          ]
-        },
-        {
-          dept: 'ฝ่ายแผนงานและโครงการ',
-          sub: 'ส่วนบริหารการศึกษา',
-          color: 'sky',
-          items: [
-            'จัดทำแผนพัฒนาการศึกษา แผนปฏิบัติการประจำปี และงบประมาณรายจ่าย',
-            'ติดตาม ประเมินผล และรายงานผลการดำเนินงานโครงการตามเทศบัญญัติฯ',
-            'ประสานงานด้านแผนงานและงบประมาณกับหน่วยงานที่เกี่ยวข้อง'
-          ]
-        },
-        {
-          dept: 'ฝ่ายส่งเสริมการศึกษา ศาสนาและวัฒนธรรม',
-          sub: 'ส่วนบริหารการศึกษา',
-          color: 'amber',
-          items: [
-            'ส่งเสริมและจัดงานประเพณี ศาสนา ศิลปวัฒนธรรมท้องถิ่น',
-            'ส่งเสริมการกีฬา นันทนาการ และส่งทีมเข้าร่วมการแข่งขันระดับภาคและระดับประเทศ',
-            'บริหารจัดการหอสมุดเฉลิมพระเกียรติฯ และแหล่งเรียนรู้ชุมชน'
-          ]
-        },
-        {
-          dept: 'สถานศึกษาในสังกัด (8 แห่ง)',
-          sub: 'โรงเรียน 5 แห่ง • ศูนย์พัฒนาเด็กเล็ก 3 แห่ง',
-          color: 'emerald',
-          items: [
-            'โรงเรียนเทศบาล 1 (แตงอ่อนเผดิมวิทยา), โรงเรียนเทศบาล 3 (ตลาดล่าง), โรงเรียนเทศบาล 4 (วัดโพธาวาส)',
-            'โรงเรียนเทศบาล 5 และโรงเรียนกีฬาเทศบาลนครสุราษฎร์ธานี',
-            'ศพด.โรงเรียนเทศบาล 4, ศพด.บ้านบางหลา และ ศพด.โรงเรียนวัดโพธิ์นิมิต'
-          ]
-        }
+        { dept: 'ฝ่ายวิชาการ', items: ['หลักสูตรและคุณภาพการศึกษา', 'เทคโนโลยีและนวัตกรรม', 'บริการข้อมูล สถิติ และพัฒนาระบบดิจิทัล'] },
+        { dept: 'ฝ่ายแผนงานและโครงการ', items: ['แผนพัฒนาการศึกษา', 'งบประมาณรายจ่าย', 'ติดตามและประเมินผลโครงการ'] },
+        { dept: 'ฝ่ายส่งเสริมการศึกษา ศาสนาและวัฒนธรรม', items: ['กีฬาและนันทนาการ', 'ศาสนา ศิลปวัฒนธรรม', 'หอสมุดและแหล่งเรียนรู้'] },
+        { dept: 'สถานศึกษาในสังกัด', items: ['โรงเรียนเทศบาล 5 แห่ง', 'ศูนย์พัฒนาเด็กเล็ก 3 แห่ง'] }
       ],
-
       staff: [
-        { name: 'ผู้อำนวยการสำนักการศึกษา', position: 'ผู้อำนวยการสำนักการศึกษา', dept: 'ผู้บริหาร', duty: 'กำกับดูแลและบริหารงานภาพรวมสำนักการศึกษา', photo: '', isExec: true },
-        { name: 'ผู้อำนวยการส่วนบริหารการศึกษา', position: 'ผู้อำนวยการส่วนบริหารการศึกษา', dept: 'ผู้บริหาร', duty: 'กำกับดูแลงานวิชาการ แผนงาน และส่งเสริมการศึกษา', photo: '', isExec: true },
-        { name: 'หัวหน้าฝ่ายวิชาการ', position: 'นักวิชาการศึกษาชำนาญการพิเศษ', dept: 'ฝ่ายวิชาการ', duty: 'กำกับดูแลงานหลักสูตร นวัตกรรม และบริการข้อมูลสถิติ', photo: '', isExec: false },
-        { name: 'เจ้าหน้าที่งานบริการข้อมูลฯ', position: 'นักวิชาการศึกษา', dept: 'ฝ่ายวิชาการ', duty: 'ดูแลฐานข้อมูลสถิติการศึกษา แดชบอร์ด และระบบดิจิทัล', photo: '', isExec: false },
-        { name: 'เจ้าหน้าที่ฝ่ายแผนงานและโครงการ', position: 'นักวิเคราะห์นโยบายและแผน', dept: 'ฝ่ายแผนงานและโครงการ', duty: 'จัดทำแผนพัฒนาการศึกษาและติดตามงบประมาณ', photo: '', isExec: false },
-        { name: 'เจ้าหน้าที่ฝ่ายส่งเสริมการศึกษาฯ', position: 'นักสันทนาการ / นักวิชาการศึกษา', dept: 'ฝ่ายส่งเสริมการศึกษาฯ', duty: 'ดูแลงานกีฬา นันทนาการ ศาสนา และวัฒนธรรมท้องถิ่น', photo: '', isExec: false }
+        { name: 'ผู้อำนวยการสำนักการศึกษา', position: 'ผู้บริหาร', dept: 'ผู้บริหาร' },
+        { name: 'ผู้อำนวยการส่วนบริหารการศึกษา', position: 'ผู้บริหาร', dept: 'ผู้บริหาร' },
+        { name: 'หัวหน้าฝ่ายวิชาการ', position: 'นักวิชาการศึกษาชำนาญการพิเศษ', dept: 'ฝ่ายวิชาการ' },
+        { name: 'เจ้าหน้าที่งานบริการข้อมูลฯ', position: 'นักวิชาการศึกษา', dept: 'ฝ่ายวิชาการ' },
+        { name: 'เจ้าหน้าที่ฝ่ายแผนงานฯ', position: 'นักวิเคราะห์นโยบายและแผน', dept: 'ฝ่ายแผนงานฯ' },
+        { name: 'เจ้าหน้าที่ฝ่ายส่งเสริมฯ', position: 'นักสันทนาการ / นักวิชาการศึกษา', dept: 'ฝ่ายส่งเสริมฯ' }
       ]
     };
 
-    // =========================================================================
-    //  SVG ICONS & HELPERS
-    // =========================================================================
-    const ICONS = {
-      chart:  '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>',
-      school: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>',
-      box:    '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>',
-      form:   '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
-      folder: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>'
+    let slideIdx = 0, searchMode = 'site', roleFilter = 'ทั้งหมด', docCatFilter = 'ทั้งหมด', staffDeptFilter = 'ทั้งหมด';
+    const SUB_META = {
+      systems:  { badge: 'Digital Services', title: 'ระบบสารสนเทศและแบบฟอร์ม', desc: 'รวมเว็บแอปพลิเคชันและระบบงานของสำนักการศึกษา' },
+      docs:     { badge: 'Documents', title: 'คลังเอกสารและเผยแพร่ความรู้', desc: 'เอกสารงบประมาณ แบบฟอร์ม และคู่มือ' },
+      news:     { badge: 'News', title: 'ข่าวสารและกิจกรรม', desc: 'ประกาศและประชาสัมพันธ์ของสำนักการศึกษา' },
+      schools:  { badge: 'Schools', title: 'สถานศึกษาในสังกัด (8 แห่ง)', desc: 'โรงเรียนเทศบาล 5 แห่ง และศูนย์พัฒนาเด็กเล็ก 3 แห่ง' },
+      missions: { badge: 'Missions', title: 'โครงสร้างและภารกิจ', desc: 'การแบ่งส่วนราชการและอำนาจหน้าที่' },
+      staff:    { badge: 'Personnel', title: 'ทำเนียบบุคลากร', desc: 'ผู้บริหารและเจ้าหน้าที่สำนักการศึกษา' },
+      contact:  { badge: 'Contact', title: 'ติดต่อเรา', desc: 'ช่องทางติดต่อสำนักการศึกษา เทศบาลนครสุราษฎร์ธานี' }
     };
-
-    const COLOR_MAP = {
-      indigo:  'bg-indigo-50 text-indigo-700',
-      violet:  'bg-violet-50 text-violet-700',
-      sky:     'bg-sky-50 text-sky-700',
-      emerald: 'bg-emerald-50 text-emerald-700',
-      amber:   'bg-amber-50 text-amber-700'
-    };
-
-    const SUB_BANNERS = {
-      systems:  { badge: 'Digital Services', title: 'ระบบดิจิทัลและแบบฟอร์มออนไลน์', desc: 'รวมเว็บแอปพลิเคชัน แดชบอร์ดติดตามผล และแบบฟอร์มจัดเก็บข้อมูลของสำนักการศึกษา' },
-      docs:     { badge: 'Knowledge & Downloads', title: 'คลังเอกสาร ดาวน์โหลด และเผยแพร่ความรู้', desc: 'เอกสารงบประมาณ แบบฟอร์ม ระเบียบ หนังสือสั่งการ และคู่มือการใช้งาน' },
-      missions: { badge: 'Organization & Missions', title: 'โครงสร้างและภารกิจ สำนักการศึกษา', desc: 'แบ่งส่วนราชการ อำนาจหน้าที่ และสถานศึกษาในสังกัดเทศบาลนครสุราษฎร์ธานี' },
-      staff:    { badge: 'Personnel Directory', title: 'ทำเนียบบุคลากร สำนักการศึกษา', desc: 'ผู้บริหารและเจ้าหน้าที่ผู้รับผิดชอบงานในแต่ละฝ่าย' }
-    };
-
-    let selectedRole = 'ทั้งหมด';
-    let selectedDocCat = 'ทั้งหมด';
-    let selectedStaffDept = 'ทั้งหมด';
-
-    function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+    const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const toggleMobileMenu = () => document.getElementById('mobileMenu').classList.toggle('hidden');
 
     function switchTab(tab) {
-      const tabs = {
-        home:     { nav: 'navHome', mNav: 'mNavHome', page: 'pageHome' },
-        systems:  { nav: 'navSystems', mNav: 'mNavSystems', page: 'pageSystems' },
-        docs:     { nav: 'navDocs', mNav: 'mNavDocs', page: 'pageDocs' },
-        missions: { nav: 'navMissions', mNav: 'mNavMissions', page: 'pageMissions' },
-        staff:    { nav: 'navStaff', mNav: 'mNavStaff', page: 'pageStaff' }
-      };
-
-      Object.entries(tabs).forEach(([k, ids]) => {
-        const active = k === tab;
-        document.getElementById(ids.nav).className = active
-          ? 'px-4 py-1.5 text-xs xl:text-sm font-semibold rounded-full bg-white text-indigo-950 shadow-sm transition cursor-pointer'
-          : 'px-4 py-1.5 text-xs xl:text-sm font-medium rounded-full text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        document.getElementById(ids.mNav).className = active
-          ? 'w-full text-left px-4 py-2.5 text-sm font-semibold rounded-xl bg-indigo-50 text-indigo-900 cursor-pointer'
-          : 'w-full text-left px-4 py-2.5 text-sm font-medium rounded-xl text-slate-600 hover:bg-slate-50 cursor-pointer';
-        document.getElementById(ids.page).classList.toggle('hidden', !active);
-      });
-
-      const subBanner = document.getElementById('subPageBanner');
-      if (tab === 'home') {
-        subBanner.classList.add('hidden');
-      } else {
-        const b = SUB_BANNERS[tab];
-        document.getElementById('subBannerBadge').textContent = b.badge;
-        document.getElementById('subBannerTitle').textContent = b.title;
-        document.getElementById('subBannerDesc').textContent = b.desc;
-        subBanner.classList.remove('hidden');
+      const allPages = ['home','systems','docs','news','schools','missions','staff','contact'];
+      allPages.forEach(p => document.getElementById('page' + p.charAt(0).toUpperCase() + p.slice(1)).classList.toggle('hidden', p !== tab));
+      const banner = document.getElementById('subBanner');
+      if (tab === 'home') banner.classList.add('hidden');
+      else {
+        const m = SUB_META[tab];
+        document.getElementById('subBadge').textContent = m.badge;
+        document.getElementById('subTitle').textContent = m.title;
+        document.getElementById('subDesc').textContent = m.desc;
+        banner.classList.remove('hidden');
       }
-
       document.getElementById('mobileMenu').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- Home ---
-    function renderHome() {
-      document.getElementById('homeVision').textContent = PORTAL_CONFIG.vision;
-      document.getElementById('statSysCount').textContent = PORTAL_CONFIG.systems.length;
-      document.getElementById('statDocCount').textContent = PORTAL_CONFIG.documents.length;
+    function renderSlide() {
+      const s = PORTAL_CONFIG.slides[slideIdx];
+      document.getElementById('heroTag').textContent = s.tag;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroDesc').textContent = s.desc;
+      document.getElementById('slideDots').innerHTML = PORTAL_CONFIG.slides.map((_, i) => `<button onclick="slideIdx=${i};renderSlide();" class="h-2 rounded-full transition cursor-pointer ${i===slideIdx?'w-6 bg-amber-300':'w-2 bg-white/40'}"></button>`).join('');
+    }
+    const prevSlide = () => { slideIdx = (slideIdx - 1 + PORTAL_CONFIG.slides.length) % PORTAL_CONFIG.slides.length; renderSlide(); };
+    const nextSlide = () => { slideIdx = (slideIdx + 1) % PORTAL_CONFIG.slides.length; renderSlide(); };
 
-      const featured = PORTAL_CONFIG.systems.filter(s => s.featured);
-      document.getElementById('homeFeaturedGrid').innerHTML = featured.map(sysCardHtml).join('');
-
-      document.getElementById('homeNewsGrid').innerHTML = PORTAL_CONFIG.news.map((n, idx) => `
-        <article onclick="openNewsModal(${idx})" class="bg-white card-lift rounded-2xl p-6 border border-slate-200/90 flex flex-col justify-between gap-4 cursor-pointer">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(n.tag)}</span>
-              <span class="text-slate-400">${escapeHtml(n.date)}</span>
-            </div>
-            <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2">${escapeHtml(n.title)}</h3>
-            <p class="font-sarabun text-sm text-slate-500 line-clamp-3 leading-relaxed">${escapeHtml(n.summary)}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-700">
-            <span>อ่านเพิ่มเติม</span>
-            <span>→</span>
-          </div>
-        </article>
-      `).join('');
-
-      const c = PORTAL_CONFIG.contact;
-      document.getElementById('contactAddress').textContent = c.address;
-      document.getElementById('contactPhone').innerHTML = `<svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span>${escapeHtml(c.phone)}</span>`;
-      document.getElementById('contactHours').innerHTML = `<svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${escapeHtml(c.hours)}</span>`;
-
-      const actions = [];
-      if (c.mapUrl) actions.push(`<a href="${escapeHtml(c.mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-full transition">เปิดแผนที่นำทาง ↗</a>`);
-      if (c.facebookUrl) actions.push(`<a href="${escapeHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-full transition">Facebook ↗</a>`);
-      actions.push(`<button onclick="switchTab('staff')" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full transition cursor-pointer">ทำเนียบบุคลากร</button>`);
-      document.getElementById('contactActions').innerHTML = actions.join('');
+    function setSearchMode(mode) {
+      searchMode = mode;
+      document.getElementById('modeSite').className = mode==='site' ? 'px-3 py-1 rounded-full bg-[#241345] text-amber-300 cursor-pointer' : 'px-3 py-1 rounded-full bg-slate-100 text-slate-600 cursor-pointer';
+      document.getElementById('modeDocs').className = mode==='docs' ? 'px-3 py-1 rounded-full bg-[#241345] text-amber-300 cursor-pointer' : 'px-3 py-1 rounded-full bg-slate-100 text-slate-600 cursor-pointer';
+    }
+    function runHomeSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('homeSearchInput').value.trim();
+      if (searchMode === 'docs') { document.getElementById('docSearch').value = q; renderDocs(); switchTab('docs'); }
+      else { document.getElementById('sysSearch').value = q; renderSystems(); switchTab('systems'); }
     }
 
-    function openNewsModal(idx) {
-      const n = PORTAL_CONFIG.news[idx];
-      if (!n) return;
-      document.getElementById('nmTag').textContent = n.tag;
-      document.getElementById('nmTitle').textContent = n.title;
-      document.getElementById('nmDate').textContent = n.date;
-      document.getElementById('nmBody').textContent = n.detail || n.summary;
-      const link = document.getElementById('nmLink');
-      if (n.url) { link.href = n.url; link.classList.remove('hidden'); } else { link.classList.add('hidden'); }
+    function openNewsModal(i) {
+      const n = PORTAL_CONFIG.news[i]; if (!n) return;
+      document.getElementById('nmTag').textContent = n.tag; document.getElementById('nmTitle').textContent = n.title;
+      document.getElementById('nmDate').textContent = n.date; document.getElementById('nmBody').textContent = n.detail || n.summary;
+      const l = document.getElementById('nmLink');
+      if (n.url) { l.href = n.url; l.classList.remove('hidden'); } else l.classList.add('hidden');
       document.getElementById('newsModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
     }
-    function closeNewsModal() { document.getElementById('newsModal').classList.add('hidden'); document.body.style.overflow = ''; }
+    const closeNewsModal = () => document.getElementById('newsModal').classList.add('hidden');
 
-    // --- Systems ---
-    function renderRolePills() {
-      const roles = ['ทั้งหมด', 'ผู้บริหาร', 'เจ้าหน้าที่', 'สถานศึกษา'];
-      document.getElementById('rolePills').innerHTML = roles.map(r => `
-        <button onclick="selectedRole='${r}'; renderRolePills(); renderSystems();" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${selectedRole === r ? 'bg-indigo-950 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-          ${r === 'ทั้งหมด' ? 'ทั้งหมด' : 'สำหรับ' + r}
-        </button>
-      `).join('');
-    }
-
-    function sysCardHtml(s) {
-      const isPlaceholder = !s.url || s.url.startsWith('#');
-      const iconCls = COLOR_MAP[s.color] || COLOR_MAP.indigo;
-      const iconSvg = ICONS[s.icon] || ICONS.chart;
-      return `
-        <article class="bg-white card-lift rounded-2xl p-6 border border-slate-200/90 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-start justify-between gap-2">
-              <div class="w-11 h-11 rounded-2xl ${iconCls} flex items-center justify-center shrink-0">${iconSvg}</div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(s.badge)}</span>
-                ${isPlaceholder ? '<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700">รอใส่ลิงก์</span>' : '<span class="w-2 h-2 rounded-full bg-emerald-500" title="พร้อมใช้งาน"></span>'}
-              </div>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(s.title)}</h3>
-              <p class="font-sarabun text-sm text-slate-500 mt-1.5 leading-relaxed">${escapeHtml(s.desc)}</p>
-            </div>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1">${(s.roles || []).map(r => `<span class="text-[11px] text-slate-400">#${escapeHtml(r)}</span>`).join(' ')}</div>
-            <a href="${escapeHtml(s.url)}" ${isPlaceholder ? 'onclick="alert(\'กรุณานำลิงก์จริงมาใส่ใน PORTAL_CONFIG ก่อนใช้งาน\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-semibold rounded-full transition shrink-0 ${isPlaceholder ? 'bg-slate-100 text-slate-500' : 'bg-indigo-50 hover:bg-indigo-950 text-indigo-700 hover:text-white'}">
-              <span>เปิดระบบ</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-      `;
+    function renderHome() {
+      renderSlide();
+      document.getElementById('homeSysStat').textContent = PORTAL_CONFIG.systems.length;
+      document.getElementById('homeDocStat').textContent = PORTAL_CONFIG.documents.length;
+      document.getElementById('homeHighlightGrid').innerHTML = PORTAL_CONFIG.highlights.map(h => `<button onclick="switchTab('${h.tab}')" class="bg-white card-lift rounded-2xl p-5 border border-purple-100 text-left cursor-pointer"><p class="text-base font-bold text-[#241345]">${esc(h.title)}</p><p class="font-sarabun text-xs text-slate-500 mt-1">${esc(h.sub)}</p></button>`).join('');
+      document.getElementById('homeNewsGrid').innerHTML = PORTAL_CONFIG.news.map((n,i) => `<article onclick="openNewsModal(${i})" class="bg-white card-lift rounded-2xl p-5 border border-purple-100 flex flex-col justify-between gap-3 cursor-pointer"><div class="space-y-2"><div class="flex justify-between text-xs"><span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-900 font-semibold">${esc(n.tag)}</span><span class="text-slate-400">${esc(n.date)}</span></div><h3 class="text-base font-bold text-[#241345] line-clamp-2">${esc(n.title)}</h3><p class="font-sarabun text-sm text-slate-500 line-clamp-3">${esc(n.summary)}</p></div><span class="text-xs font-semibold text-purple-900">อ่านต่อ →</span></article>`).join('');
+      document.getElementById('homeDocsList').innerHTML = PORTAL_CONFIG.documents.map(d => `<div class="py-3 flex items-center justify-between gap-3"><div class="min-w-0"><p class="text-sm font-semibold text-slate-800 truncate">${esc(d.title)}</p><p class="text-xs text-slate-400">${esc(d.category)} • ${esc(d.date)}</p></div><a href="${esc(d.viewUrl)}" ${d.viewUrl==='#'?'onclick="return false;"':'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1 text-xs font-semibold bg-purple-50 text-purple-900 rounded-lg shrink-0">เปิดดู</a></div>`).join('');
+      document.getElementById('homeSystemsList').innerHTML = PORTAL_CONFIG.systems.slice(0,4).map(s => { const ph = !s.url || s.url.startsWith('#'); return `<a href="${esc(s.url)}" ${ph?'onclick="alert(\'รอใส่ลิงก์ใน PORTAL_CONFIG\');return false;"':'target="_blank" rel="noopener noreferrer"'} class="p-4 rounded-2xl border border-purple-100 bg-[#faf9fe] hover:border-amber-400 transition block"><p class="text-sm font-bold text-[#241345]">${esc(s.title)}</p><p class="font-sarabun text-xs text-slate-500 mt-1 line-clamp-2">${esc(s.desc)}</p></a>`; }).join('');
     }
 
     function renderSystems() {
       const q = document.getElementById('sysSearch').value.trim().toLowerCase();
-      const list = PORTAL_CONFIG.systems.filter(s => {
-        if (selectedRole !== 'ทั้งหมด' && !(s.roles || []).includes(selectedRole)) return false;
-        if (q && !`${s.title} ${s.desc} ${s.badge}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      const featured = list.filter(s => s.featured);
-      const others = list.filter(s => !s.featured);
-      document.getElementById('featuredWrap').classList.toggle('hidden', !featured.length);
-      document.getElementById('otherWrap').classList.toggle('hidden', !others.length);
-      document.getElementById('sysEmpty').classList.toggle('hidden', list.length > 0);
-      document.getElementById('featuredGrid').innerHTML = featured.map(sysCardHtml).join('');
-      document.getElementById('otherGrid').innerHTML = others.map(sysCardHtml).join('');
-    }
-
-    // --- Documents ---
-    function renderDocCatPills() {
-      const cats = ['ทั้งหมด', 'งบประมาณและแผนงาน', 'แบบฟอร์มดาวน์โหลด', 'ระเบียบ/หนังสือสั่งการ', 'เผยแพร่ความรู้/คู่มือ'];
-      document.getElementById('docCatPills').innerHTML = cats.map(c => `
-        <button onclick="selectedDocCat='${c}'; renderDocCatPills(); renderDocs();" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${selectedDocCat === c ? 'bg-indigo-950 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-          ${c}
-        </button>
-      `).join('');
+      const roles = ['ทั้งหมด','ผู้บริหาร','เจ้าหน้าที่','สถานศึกษา'];
+      document.getElementById('rolePills').innerHTML = roles.map(r => `<button onclick="roleFilter='${r}';renderSystems();" class="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer ${roleFilter===r?'bg-[#241345] text-amber-300':'bg-slate-100 text-slate-600'}">${r}</button>`).join('');
+      const list = PORTAL_CONFIG.systems.filter(s => (roleFilter==='ทั้งหมด'||(s.roles||[]).includes(roleFilter)) && (!q||`${s.title} ${s.desc}`.toLowerCase().includes(q)));
+      document.getElementById('systemsGrid').innerHTML = list.map(s => { const ph = !s.url || s.url.startsWith('#'); return `<article class="bg-white card-lift rounded-2xl p-5 border border-purple-100 flex flex-col justify-between gap-4"><div><h3 class="text-base font-bold text-[#241345]">${esc(s.title)}</h3><p class="font-sarabun text-sm text-slate-500 mt-1">${esc(s.desc)}</p></div><div class="pt-3 border-t border-slate-100 flex items-center justify-between"><span class="text-xs text-slate-400">${(s.roles||[]).join(', ')}</span><a href="${esc(s.url)}" ${ph?'onclick="alert(\'รอใส่ลิงก์ใน PORTAL_CONFIG\');return false;"':'target="_blank" rel="noopener noreferrer"'} class="px-3.5 py-1.5 text-xs font-semibold rounded-xl ${ph?'bg-slate-100 text-slate-500':'bg-[#241345] text-amber-300'}">เปิดระบบ ↗</a></div></article>`; }).join('');
     }
 
     function renderDocs() {
       const q = document.getElementById('docSearch').value.trim().toLowerCase();
-      const list = PORTAL_CONFIG.documents.filter(d => {
-        if (selectedDocCat !== 'ทั้งหมด' && d.category !== selectedDocCat) return false;
-        if (q && !`${d.title} ${d.desc} ${d.category}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      document.getElementById('docsEmpty').classList.toggle('hidden', list.length > 0);
-      document.getElementById('docsGrid').innerHTML = list.map(d => {
-        const isPlaceholder = !d.viewUrl || d.viewUrl === '#';
-        return `
-          <article class="bg-white card-lift rounded-2xl p-6 border border-slate-200/90 flex flex-col justify-between gap-4">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(d.category)}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">${escapeHtml(d.fileType || 'FILE')}</span>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(d.title)}</h3>
-              <p class="font-sarabun text-sm text-slate-500 leading-relaxed">${escapeHtml(d.desc)}</p>
-            </div>
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span class="text-xs text-slate-400">${escapeHtml(d.date || '')}</span>
-              <div class="flex items-center gap-2">
-                <a href="${escapeHtml(d.viewUrl)}" ${isPlaceholder ? 'onclick="alert(\'เอกสารตัวอย่าง: กรุณาใส่ลิงก์ไฟล์จริงใน PORTAL_CONFIG\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full transition">เปิดดู</a>
-                <a href="${escapeHtml(d.downloadUrl || d.viewUrl)}" ${isPlaceholder ? 'onclick="alert(\'เอกสารตัวอย่าง: กรุณาใส่ลิงก์ไฟล์จริงใน PORTAL_CONFIG\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'} class="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-950 hover:bg-indigo-800 rounded-full transition">ดาวน์โหลด</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+      const cats = ['ทั้งหมด','งบประมาณและแผนงาน','แบบฟอร์มดาวน์โหลด','เผยแพร่ความรู้/คู่มือ'];
+      document.getElementById('docCatPills').innerHTML = cats.map(c => `<button onclick="docCatFilter='${c}';renderDocs();" class="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer ${docCatFilter===c?'bg-[#241345] text-amber-300':'bg-slate-100 text-slate-600'}">${c}</button>`).join('');
+      const list = PORTAL_CONFIG.documents.filter(d => (docCatFilter==='ทั้งหมด'||d.category===docCatFilter) && (!q||d.title.toLowerCase().includes(q)));
+      document.getElementById('docsGrid').innerHTML = list.map(d => { const ph = !d.viewUrl || d.viewUrl==='#'; return `<article class="bg-white rounded-2xl p-5 border border-purple-100 flex items-center justify-between gap-3"><div><span class="text-[11px] font-semibold text-purple-800">${esc(d.category)}</span><h3 class="text-sm font-bold text-slate-900 mt-0.5">${esc(d.title)}</h3></div><div class="flex gap-2 shrink-0"><a href="${esc(d.viewUrl)}" ${ph?'onclick="return false;"':'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 text-xs bg-purple-50 text-purple-900 rounded-xl">เปิดดู</a><a href="${esc(d.downloadUrl||d.viewUrl)}" ${ph?'onclick="return false;"':'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 text-xs bg-[#241345] text-amber-300 rounded-xl">ดาวน์โหลด</a></div></article>`; }).join('');
     }
 
-    // --- Missions ---
-    function renderMissions() {
-      document.getElementById('missionsGrid').innerHTML = PORTAL_CONFIG.missions.map(m => {
-        const badgeCls = COLOR_MAP[m.color] || COLOR_MAP.indigo;
-        return `
-          <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-bold text-slate-900">${escapeHtml(m.dept)}</h3>
-              <span class="text-xs font-semibold px-3 py-1 rounded-full ${badgeCls}">${escapeHtml(m.sub)}</span>
-            </div>
-            <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 font-sarabun">
-              ${m.items.map(it => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2.5 shrink-0"></span><span>${escapeHtml(it)}</span></li>`).join('')}
-            </ul>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // --- Staff ---
-    function renderStaffPills() {
-      const depts = ['ทั้งหมด', ...new Set(PORTAL_CONFIG.staff.filter(s => !s.isExec).map(s => s.dept))];
-      document.getElementById('staffDeptPills').innerHTML = depts.map(d => `
-        <button onclick="selectedStaffDept='${d}'; renderStaffPills(); renderStaff();" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${selectedStaffDept === d ? 'bg-indigo-950 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-          ${escapeHtml(d)}
-        </button>
-      `).join('');
-    }
-
-    function staffCardHtml(p) {
-      const avatar = p.photo
-        ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0">`
-        : `<div class="w-14 h-14 rounded-2xl bg-slate-100 text-indigo-800 font-bold text-lg flex items-center justify-center shrink-0">${escapeHtml(p.name.charAt(0))}</div>`;
-      return `
-        <article class="bg-white rounded-2xl p-5 border border-slate-200/90 flex items-start gap-4 card-lift">
-          ${avatar}
-          <div class="min-w-0">
-            <span class="text-[11px] font-semibold text-indigo-700">${escapeHtml(p.dept)}</span>
-            <h4 class="text-sm font-bold text-slate-900 mt-0.5 leading-snug">${escapeHtml(p.name)}</h4>
-            <p class="text-xs font-medium text-slate-500 mt-0.5">${escapeHtml(p.position)}</p>
-            <p class="font-sarabun text-xs text-slate-500 mt-2 leading-relaxed">${escapeHtml(p.duty)}</p>
-          </div>
-        </article>
-      `;
+    function renderExtras() {
+      document.getElementById('newsGrid').innerHTML = document.getElementById('homeNewsGrid').innerHTML;
+      document.getElementById('schoolListGrid').innerHTML = PORTAL_CONFIG.schools.filter(s=>s.type==='โรงเรียน').map(s=>`<div class="bg-white rounded-2xl p-4 border border-purple-100 font-semibold text-sm text-[#241345]">${esc(s.name)}</div>`).join('');
+      document.getElementById('ecdListGrid').innerHTML = PORTAL_CONFIG.schools.filter(s=>s.type==='ศพด.').map(s=>`<div class="bg-white rounded-2xl p-4 border border-purple-100 font-semibold text-sm text-[#241345]">${esc(s.name)}</div>`).join('');
+      document.getElementById('missionsGrid').innerHTML = PORTAL_CONFIG.missions.map(m=>`<div class="bg-white rounded-3xl p-6 border border-purple-100 space-y-2"><h3 class="text-base font-bold text-[#241345]">${esc(m.dept)}</h3><ul class="font-sarabun text-sm text-slate-600 space-y-1">${m.items.map(i=>`<li>• ${esc(i)}</li>`).join('')}</ul></div>`).join('');
+      renderStaff();
+      const c = PORTAL_CONFIG.contact;
+      document.getElementById('topPhone').textContent = c.phone;
+      document.getElementById('contactAddress').textContent = c.address;
+      document.getElementById('contactPhone').textContent = c.phone;
+      document.getElementById('contactHours').textContent = c.hours;
+      document.getElementById('contactBtns').innerHTML = `<a href="${esc(c.mapUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-semibold bg-[#241345] text-amber-300 rounded-xl">เปิด Google Map ↗</a>` + (c.facebookUrl?`<a href="${esc(c.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-semibold bg-blue-600 text-white rounded-xl">Facebook ↗</a>`:'');
+      document.getElementById('footerUpdated').textContent = PORTAL_CONFIG.lastUpdated;
     }
 
     function renderStaff() {
-      const execs = PORTAL_CONFIG.staff.filter(s => s.isExec);
-      const team = PORTAL_CONFIG.staff.filter(s => !s.isExec && (selectedStaffDept === 'ทั้งหมด' || s.dept === selectedStaffDept));
-      document.getElementById('execWrap').classList.toggle('hidden', selectedStaffDept !== 'ทั้งหมด' || !execs.length);
-      document.getElementById('execGrid').innerHTML = execs.map(staffCardHtml).join('');
-      document.getElementById('teamGrid').innerHTML = team.map(staffCardHtml).join('');
+      const depts = ['ทั้งหมด', ...new Set(PORTAL_CONFIG.staff.map(s=>s.dept))];
+      document.getElementById('staffDeptPills').innerHTML = depts.map(d=>`<button onclick="staffDeptFilter='${d}';renderStaff();" class="px-3 py-1.5 rounded-full text-xs cursor-pointer ${staffDeptFilter===d?'bg-[#241345] text-amber-300':'bg-slate-100 text-slate-600'}">${esc(d)}</button>`).join('');
+      const list = PORTAL_CONFIG.staff.filter(s=>staffDeptFilter==='ทั้งหมด'||s.dept===staffDeptFilter);
+      document.getElementById('staffGrid').innerHTML = list.map(p=>`<div class="bg-white rounded-2xl p-5 border border-purple-100"><span class="text-[11px] font-semibold text-purple-800">${esc(p.dept)}</span><h4 class="text-sm font-bold text-[#241345] mt-1">${esc(p.name)}</h4><p class="text-xs text-slate-500 mt-0.5">${esc(p.position)}</p></div>`).join('');
     }
 
-    // --- Init ---
-    window.onload = function() {
-      document.getElementById('lastUpdatedTxt').textContent = PORTAL_CONFIG.lastUpdated;
-      renderHome();
-      renderRolePills(); renderSystems();
-      renderDocCatPills(); renderDocs();
-      renderMissions();
-      renderStaffPills(); renderStaff();
-      switchTab('home');
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNewsModal(); });
-    };
+    window.onload = function() { renderHome(); renderSystems(); renderDocs(); renderExtras(); switchTab('home'); };
   </script>
 </body>
 </html>

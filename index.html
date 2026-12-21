@@ -105,7 +105,7 @@
     <section id="pageDocs" class="hidden space-y-5">
       <div class="text-center space-y-1">
         <h2 class="text-2xl font-bold text-indigo-950">คลังเอกสารและเผยแพร่ความรู้</h2>
-        <p class="text-sm text-slate-500">เปิดดูหรือดาวน์โหลดเทศบัญญัติ คู่มือ และแบบฟอร์ม</p>
+        <p class="text-sm text-slate-500">เปิดดูหรือดาวน์โหลดเทศบัญญัติ คู่มือ E-book และแบบฟอร์ม</p>
       </div>
       <div id="docsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
@@ -125,8 +125,9 @@
       systems: [
         {
           title: 'ระบบข้อมูลเทศบัญญัติและติดตามผลงบประมาณ',
-          desc: 'แดชบอร์ดปีงบประมาณ 2570 ค้นหารายการ โอนเปลี่ยนแปลง และบันทึกผลเบิกจ่ายรายไตรมาส',
+          desc: 'แดชบอร์ดปีงบประมาณ 2570 ค้นหารายการ โอนเปลี่ยนแปลง และติดตามผลเบิกจ่ายรายไตรมาส',
           url: 'https://script.google.com/macros/s/AKfycbwvK9gyH-fdA7Cxej1-xCgurruksJ9MBymBZGTguVHKDwYUOMzZATBrUSmCBUYGnKUr/exec',
+          manualUrl: './budget_monitoring_manual_2570.pdf',
           category: 'ระบบส่วนกลาง',
           badge: 'ปีงบ 2570',
           icon: 'budget'
@@ -166,16 +167,16 @@
       ],
       documents: [
         {
+          title: 'คู่มือการใช้งานระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส (E-book)',
+          category: 'เผยแพร่ความรู้ • E-book PDF',
+          viewUrl: './budget_monitoring_manual_2570.pdf',
+          downloadUrl: './budget_monitoring_manual_2570.pdf'
+        },
+        {
           title: 'เทศบัญญัติงบประมาณรายจ่าย พ.ศ. 2570 (ฉบับจริง)',
           category: 'งบประมาณ • PDF',
           viewUrl: 'https://drive.google.com/file/d/1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu/view?usp=drivesdk',
           downloadUrl: 'https://drive.google.com/uc?export=download&id=1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu'
-        },
-        {
-          title: 'คู่มือการใช้งานระบบติดตามผลงบประมาณ',
-          category: 'เผยแพร่ความรู้ • PDF',
-          viewUrl: '#',
-          downloadUrl: '#'
         },
         {
           title: 'แบบฟอร์มขอรับบริการข้อมูลสถิติ',
@@ -224,6 +225,13 @@
       document.getElementById('systemsGrid').innerHTML = list.map(s => {
         const ph = !s.url || s.url.startsWith('#');
         const path = ICONS[s.icon] || ICONS.layers;
+        const manualBtn = s.manualUrl
+          ? `<a href="${esc(s.manualUrl)}" target="_blank" rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-100 transition">
+               <span>คู่มือการใช้งาน (E-book)</span>
+               <span>↗</span>
+             </a>`
+          : '';
         return `
           <article class="portal-card rounded-3xl overflow-hidden border border-indigo-100/90 flex flex-col justify-between">
             <div>
@@ -240,12 +248,13 @@
                 <p class="font-sarabun text-sm text-slate-500 leading-relaxed">${esc(s.desc)}</p>
               </div>
             </div>
-            <div class="px-5 pb-5">
+            <div class="px-5 pb-5 space-y-2">
               <a href="${esc(s.url)}" ${ph ? 'onclick="alert(\'กรุณานำลิงก์จริงมาใส่ใน PORTAL_CONFIG\');return false;"' : 'target="_blank" rel="noopener noreferrer"'}
                  class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-2xl transition ${ph ? 'bg-slate-100 text-slate-500' : 'bg-indigo-950 hover:bg-indigo-800 text-white'}">
                 <span>เปิดใช้งานระบบ</span>
                 <span>↗</span>
               </a>
+              ${manualBtn}
             </div>
           </article>
         `;
@@ -255,6 +264,7 @@
     function renderDocs() {
       document.getElementById('docsGrid').innerHTML = PORTAL_CONFIG.documents.map(d => {
         const ph = !d.viewUrl || d.viewUrl === '#';
+        const isLocalPdf = d.downloadUrl && d.downloadUrl.endsWith('.pdf') && d.downloadUrl.startsWith('./');
         return `
           <article class="portal-card rounded-2xl p-5 border border-indigo-100 flex items-center justify-between gap-3">
             <div>
@@ -263,7 +273,7 @@
             </div>
             <div class="flex gap-2 shrink-0">
               <a href="${esc(d.viewUrl)}" ${ph?'onclick="return false;"':'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 text-xs font-medium bg-indigo-50 text-indigo-900 rounded-xl">เปิดดู</a>
-              <a href="${esc(d.downloadUrl||d.viewUrl)}" ${ph?'onclick="return false;"':'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 text-xs font-semibold bg-indigo-950 text-white rounded-xl">ดาวน์โหลด</a>
+              <a href="${esc(d.downloadUrl||d.viewUrl)}" ${ph?'onclick="return false;"': (isLocalPdf ? 'download' : 'target="_blank" rel="noopener noreferrer"')} class="px-3 py-1.5 text-xs font-semibold bg-indigo-950 text-white rounded-xl">ดาวน์โหลด</a>
             </div>
           </article>
         `;

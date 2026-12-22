@@ -11,12 +11,17 @@
       font-family: 'Prompt', sans-serif;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 10%, rgba(167, 139, 250, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 12% 10%, rgba(167, 139, 250, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
         #eef2f9;
       color: #1e1b4b;
     }
     .font-sarabun { font-family: 'Sarabun', sans-serif; }
+    .grad-title {
+      background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 48%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .hero-purple {
       background: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #3b0764 100%);
     }
@@ -67,19 +72,16 @@
       </button>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Live Clock Pill -->
         <div class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs text-slate-600 font-medium tabular-nums">
           <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span id="liveClock">กำลังโหลดเวลา...</span>
         </div>
 
-        <!-- Tabs -->
         <nav class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-full border border-slate-200/70 text-xs">
           <button id="tabSystems" onclick="switchTab('systems')" class="px-3 py-1.5 rounded-full font-semibold bg-indigo-950 text-white cursor-pointer">ระบบงาน</button>
           <button id="tabDocs" onclick="switchTab('docs')" class="px-3 py-1.5 rounded-full text-slate-600 hover:text-indigo-950 cursor-pointer">เอกสาร</button>
         </nav>
 
-        <!-- Quick Links -->
         <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec"
            target="_blank" rel="noopener noreferrer"
            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition">
@@ -94,161 +96,179 @@
     </header>
   </div>
 
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-6">
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 space-y-10">
 
     <!-- ==================== TAB 1: SYSTEMS ==================== -->
-    <section id="pageSystems" class="space-y-6">
+    <section id="pageSystems" class="space-y-10">
 
-      <!-- HERO CARD 1: ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส -->
-      <article class="hero-teal rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-sky-950/20 relative overflow-hidden">
-        <svg class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 text-white/[0.05]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-        </svg>
+      <!-- TOP CENTERED HERO -->
+      <div class="max-w-3xl mx-auto text-center space-y-5 pt-2">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-slate-900">
+          ศูนย์รวมระบบงานออนไลน์<br>
+          <span class="grad-title">สำนักการศึกษา</span><br>
+          <span class="text-2xl sm:text-3xl font-semibold text-slate-700">เทศบาลนครสุราษฎร์ธานี</span>
+        </h1>
 
-        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center gap-2 text-[11px]">
-              <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-300/30 font-semibold">ระบบงานส่วนกลาง • พร้อมใช้งาน</span>
-              <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">Google Apps Script • ปีงบ 2570</span>
+        <p class="font-sarabun text-sm sm:text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          เชื่อมต่อระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส ระบบคุมพัสดุ การพัฒนาหลักสูตร สื่อเทคโนโลยีและนวัตกรรม และฐานข้อมูลสถิติทางการศึกษาไว้ในหน้าเดียว
+        </p>
+
+        <div id="catPills" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
+      </div>
+
+      <!-- HERO SPLIT CARDS (ระบบส่วนกลาง) -->
+      <div id="heroCardsWrap" class="space-y-6">
+        <!-- HERO CARD 1: ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส -->
+        <article class="hero-teal rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-sky-950/20 relative overflow-hidden">
+          <svg class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 text-white/[0.05]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-300/30 font-semibold">ระบบงานส่วนกลาง • พร้อมใช้งาน</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">Google Apps Script • ปีงบ 2570</span>
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl font-bold leading-tight">ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส</h2>
+              <p class="font-sarabun text-sm sm:text-base text-sky-100/85 leading-relaxed max-w-xl">
+                สืบค้นข้อมูลเทศบัญญัติงบประมาณ ตรวจสอบความก้าวหน้าการดำเนินงานและการเบิกจ่ายรายไตรมาส พร้อมแดชบอร์ดสรุปภาพรวมแบบเรียลไทม์
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-sm font-bold shadow-lg shadow-cyan-500/20 transition">
+                  <span>เข้าสู่ระบบข้อมูลเทศบัญญัติฯ</span>
+                  <span>↗</span>
+                </a>
+                <a href="./budget_monitoring_manual_2570.pdf"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold transition">
+                  <span>คู่มือ E-book</span>
+                  <span>↗</span>
+                </a>
+              </div>
             </div>
 
-            <h2 class="text-2xl sm:text-3xl font-bold leading-tight">ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส</h2>
-            <p class="font-sarabun text-sm sm:text-base text-sky-100/85 leading-relaxed max-w-xl">
-              สืบค้นข้อมูลเทศบัญญัติงบประมาณ ตรวจสอบความก้าวหน้าการดำเนินงานและการเบิกจ่ายรายไตรมาส พร้อมแดชบอร์ดสรุปภาพรวมแบบเรียลไทม์
-            </p>
-
-            <div class="flex flex-wrap items-center gap-2.5 pt-1">
-              <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-sm font-bold shadow-lg shadow-cyan-500/20 transition">
-                <span>เข้าสู่ระบบข้อมูลเทศบัญญัติฯ</span>
-                <span>↗</span>
+            <div class="lg:col-span-5 space-y-2.5">
+              <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-200 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-white">ข้อมูลเทศบัญญัติงบประมาณ</p>
+                    <p class="text-xs text-sky-100/70">ตรวจสอบแผนงาน โครงการ และงบประมาณ</p>
+                  </div>
+                </div>
+                <span class="text-sky-200/70">›</span>
               </a>
-              <a href="./budget_monitoring_manual_2570.pdf"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold transition">
-                <span>คู่มือ E-book</span>
-                <span>↗</span>
+
+              <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-200 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-white">ติดตามผลรายไตรมาส</p>
+                    <p class="text-xs text-sky-100/70">รายงานความก้าวหน้าและผลเบิกจ่าย Q1–Q4</p>
+                  </div>
+                </div>
+                <span class="text-sky-200/70">›</span>
               </a>
-            </div>
-          </div>
 
-          <div class="lg:col-span-5 space-y-2.5">
-            <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-200 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+              <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-200 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-white">สรุปภาพรวมและรายงาน</p>
+                    <p class="text-xs text-sky-100/70">ดูสถิติและวิเคราะห์ผลดำเนินงาน</p>
+                  </div>
                 </div>
-                <div>
-                  <p class="text-sm font-bold text-white">ข้อมูลเทศบัญญัติงบประมาณ</p>
-                  <p class="text-xs text-sky-100/70">ตรวจสอบแผนงาน โครงการ และงบประมาณ</p>
-                </div>
-              </div>
-              <span class="text-sky-200/70">›</span>
-            </a>
-
-            <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-200 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">ติดตามผลรายไตรมาส</p>
-                  <p class="text-xs text-sky-100/70">รายงานความก้าวหน้าและผลเบิกจ่าย Q1–Q4</p>
-                </div>
-              </div>
-              <span class="text-sky-200/70">›</span>
-            </a>
-
-            <a href="https://script.google.com/macros/s/AKfycbwwToVjOyYTnCICMuu341yjDJrkPODbhJ7ELBpSstbdnzFfZ-K6BkZmuL5DiAoyrlPs/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-200 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">สรุปภาพรวมและรายงาน</p>
-                  <p class="text-xs text-sky-100/70">ดูสถิติและวิเคราะห์ผลดำเนินงาน</p>
-                </div>
-              </div>
-              <span class="text-sky-200/70">›</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- HERO CARD 2: ระบบคุมพัสดุ ฝ่ายวิชาการ -->
-      <article class="hero-purple rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-purple-950/20 relative overflow-hidden">
-        <svg class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 text-white/[0.05]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-        </svg>
-
-        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center gap-2 text-[11px]">
-              <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30 font-semibold">ระบบงานส่วนกลาง • ไฮไลต์</span>
-              <span class="px-3 py-1 rounded-full bg-white/10 text-purple-100 border border-white/15">Google Apps Script</span>
-            </div>
-
-            <h2 class="text-2xl sm:text-3xl font-bold leading-tight">ระบบคุมพัสดุ ฝ่ายวิชาการ</h2>
-            <p class="font-sarabun text-sm sm:text-base text-purple-100/85 leading-relaxed max-w-xl">
-              บริหารจัดการคลังพัสดุสำนักงาน บันทึกการเบิก-จ่ายออนไลน์ ตรวจสอบสต็อกคงเหลือแบบเรียลไทม์ และสรุปรายงานได้อย่างสะดวกรวดเร็ว
-            </p>
-
-            <div class="pt-1">
-              <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow-lg shadow-amber-500/20 transition">
-                <span>เข้าสู่ระบบคุมพัสดุ</span>
-                <span>↗</span>
+                <span class="text-sky-200/70">›</span>
               </a>
             </div>
           </div>
+        </article>
 
-          <div class="lg:col-span-5 space-y-2.5">
-            <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">รายการพัสดุในคลัง</p>
-                  <p class="text-xs text-purple-100/70">ดูรายการและยอดคงเหลือแบบเรียลไทม์</p>
-                </div>
-              </div>
-              <span class="text-purple-200/70">›</span>
-            </a>
+        <!-- HERO CARD 2: ระบบคุมพัสดุ ฝ่ายวิชาการ -->
+        <article class="hero-purple rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-purple-950/20 relative overflow-hidden">
+          <svg class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 text-white/[0.05]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
 
-            <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">เบิก-จ่ายพัสดุออนไลน์</p>
-                  <p class="text-xs text-purple-100/70">ยื่นคำขอและบันทึกการเบิก-จ่าย</p>
-                </div>
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30 font-semibold">ระบบงานส่วนกลาง • ไฮไลต์</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-purple-100 border border-white/15">Google Apps Script</span>
               </div>
-              <span class="text-purple-200/70">›</span>
-            </a>
 
-            <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">ตรวจสอบสถานะ</p>
-                  <p class="text-xs text-purple-100/70">ติดตามประวัติการเบิกและอนุมัติ</p>
-                </div>
+              <h2 class="text-2xl sm:text-3xl font-bold leading-tight">ระบบคุมพัสดุ ฝ่ายวิชาการ</h2>
+              <p class="font-sarabun text-sm sm:text-base text-purple-100/85 leading-relaxed max-w-xl">
+                บริหารจัดการคลังพัสดุสำนักงาน บันทึกการเบิก-จ่ายออนไลน์ ตรวจสอบสต็อกคงเหลือแบบเรียลไทม์ และสรุปรายงานได้อย่างสะดวกรวดเร็ว
+              </p>
+
+              <div class="pt-1">
+                <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow-lg shadow-amber-500/20 transition">
+                  <span>เข้าสู่ระบบคุมพัสดุ</span>
+                  <span>↗</span>
+                </a>
               </div>
-              <span class="text-purple-200/70">›</span>
-            </a>
+            </div>
+
+            <div class="lg:col-span-5 space-y-2.5">
+              <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-white">รายการพัสดุในคลัง</p>
+                    <p class="text-xs text-purple-100/70">ดูรายการและยอดคงเหลือแบบเรียลไทม์</p>
+                  </div>
+                </div>
+                <span class="text-purple-200/70">›</span>
+              </a>
+
+              <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-white">เบิก-จ่ายพัสดุออนไลน์</p>
+                    <p class="text-xs text-purple-100/70">ยื่นคำขอและบันทึกการเบิก-จ่าย</p>
+                  </div>
+                </div>
+                <span class="text-purple-200/70">›</span>
+              </a>
+
+              <a href="https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec" target="_blank" rel="noopener noreferrer" class="glass-item rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-white">ตรวจสอบสถานะ</p>
+                    <p class="text-xs text-purple-100/70">ติดตามประวัติการเบิกและอนุมัติ</p>
+                  </div>
+                </div>
+                <span class="text-purple-200/70">›</span>
+              </a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
 
       <!-- OTHER SYSTEMS GRID -->
-      <div class="space-y-3 pt-2">
+      <div id="otherWrap" class="space-y-3 pt-2">
         <h3 class="text-sm font-bold text-indigo-950 px-1">ระบบงานและแบบฟอร์มเพิ่มเติม</h3>
         <div id="otherGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
@@ -280,18 +300,21 @@
           title: 'ระบบฐานข้อมูลและแดชบอร์ดสถิติการศึกษา',
           desc: 'รวบรวมสถิติพื้นฐานสถานศึกษาในสังกัด 8 แห่ง และสถิติภายในสำนักการศึกษา',
           url: '#ใส่ลิงก์แดชบอร์ดสถิติการศึกษาที่นี่',
+          category: 'ข้อมูลและสถิติฯ',
           badge: 'Master Data'
         },
         {
           title: 'แบบฟอร์มส่งสถิติพื้นฐานสถานศึกษา 8 แห่ง (ชุดที่ 1)',
           desc: 'สำหรับโรงเรียนเทศบาล 5 แห่ง และศูนย์พัฒนาเด็กเล็ก 3 แห่ง',
           url: '#ใส่ลิงก์แบบฟอร์มชุดที่1ที่นี่',
+          category: 'ส่งเสริมคุณภาพฯ',
           badge: 'สถานศึกษา'
         },
         {
           title: 'แบบฟอร์มสถิติภายในสำนักการศึกษา (ชุดที่ 2)',
           desc: 'บันทึกข้อมูลสถิติภารกิจหลักภายในสำนักการศึกษา (F2-01 ถึง F2-08)',
           url: '#ใส่ลิงก์แบบฟอร์มชุดที่2ที่นี่',
+          category: 'สื่อเทคโนโลยีฯ',
           badge: 'ภายในสำนักฯ'
         }
       ],
@@ -317,6 +340,7 @@
       ]
     };
 
+    let catFilter = 'ทั้งหมด';
     const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
     function updateClock() {
@@ -324,9 +348,8 @@
       const days = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
       const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
       const pad = n => String(n).padStart(2, '0');
-      const txt = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear() + 543} • ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} น.`;
       const el = document.getElementById('liveClock');
-      if (el) el.textContent = txt;
+      if (el) el.textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear() + 543} • ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} น.`;
     }
 
     function switchTab(tab) {
@@ -340,8 +363,18 @@
       });
     }
 
-    function renderOtherSystems() {
-      document.getElementById('otherGrid').innerHTML = PORTAL_CONFIG.otherSystems.map(s => {
+    function renderFilterView() {
+      const cats = ['ทั้งหมด', 'ระบบส่วนกลาง', 'ส่งเสริมคุณภาพฯ', 'สื่อเทคโนโลยีฯ', 'ข้อมูลและสถิติฯ'];
+      document.getElementById('catPills').innerHTML = cats.map(c =>
+        `<button onclick="catFilter='${c}';renderFilterView();" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition cursor-pointer ${catFilter===c ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white border-transparent shadow-md shadow-violet-500/25' : 'bg-white/90 text-slate-600 border-white shadow-sm hover:border-violet-200'}">${c}</button>`
+      ).join('');
+
+      const showHero = (catFilter === 'ทั้งหมด' || catFilter === 'ระบบส่วนกลาง');
+      document.getElementById('heroCardsWrap').classList.toggle('hidden', !showHero);
+
+      const list = PORTAL_CONFIG.otherSystems.filter(s => catFilter === 'ทั้งหมด' || s.category === catFilter);
+      document.getElementById('otherWrap').classList.toggle('hidden', list.length === 0);
+      document.getElementById('otherGrid').innerHTML = list.map(s => {
         const ph = !s.url || s.url.startsWith('#');
         return `
           <article class="portal-card rounded-2xl p-5 border border-indigo-100 flex flex-col justify-between gap-4">
@@ -384,7 +417,7 @@
     window.onload = function() {
       updateClock();
       setInterval(updateClock, 1000);
-      renderOtherSystems();
+      renderFilterView();
       renderDocs();
       switchTab('systems');
     };

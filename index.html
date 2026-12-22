@@ -275,13 +275,38 @@
 
     </section>
 
-    <!-- ==================== TAB 2: DOCS ==================== -->
-    <section id="pageDocs" class="hidden space-y-5">
-      <div class="text-center space-y-1">
-        <h2 class="text-2xl font-bold text-indigo-950">คลังเอกสารและเผยแพร่ความรู้</h2>
-        <p class="text-sm text-slate-500">เปิดดูหรือดาวน์โหลดเทศบัญญัติ คู่มือ E-book และแบบฟอร์ม</p>
+    <!-- ==================== TAB 2: DOCS (SEARCH + CATEGORY GROUPING) ==================== -->
+    <section id="pageDocs" class="hidden space-y-7">
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-bold text-indigo-950">คลังเอกสารและเผยแพร่ความรู้</h2>
+          <p class="text-sm text-slate-500">ค้นหา เปิดดู หรือดาวน์โหลดเทศบัญญัติ คู่มือ E-book และแบบฟอร์ม</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative max-w-xl mx-auto">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="docSearch" oninput="renderDocs()" type="text"
+                 placeholder="ค้นหาชื่อเอกสาร เช่น เทศบัญญัติ, คู่มือ E-book, แบบฟอร์ม, 2570..."
+                 class="w-full pl-12 pr-10 py-3 text-sm bg-white/95 border border-white rounded-2xl shadow-lg shadow-indigo-950/5 focus:outline-none focus:ring-4 focus:ring-violet-500/15 focus:border-violet-400">
+          <button id="clearDocSearch" onclick="clearDocSearch()" title="ล้างคำค้นหา"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="docPills" class="flex flex-wrap items-center justify-center gap-2 pt-1"></div>
       </div>
-      <div id="docsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Grouped Documents Container -->
+      <div id="docsGroupedWrap" class="space-y-7"></div>
+
+      <!-- Empty State -->
+      <div id="docEmpty" class="hidden portal-card rounded-3xl p-12 text-center border border-indigo-100 space-y-3">
+        <p class="text-sm font-medium text-slate-500">ไม่พบเอกสารที่ตรงกับคำค้นหา</p>
+        <button onclick="resetDocFilters()" class="px-4 py-2 text-xs font-semibold bg-indigo-950 hover:bg-indigo-800 text-white rounded-xl cursor-pointer">แสดงเอกสารทั้งหมด</button>
+      </div>
     </section>
 
   </main>
@@ -318,29 +343,41 @@
           badge: 'ภายในสำนักฯ'
         }
       ],
+      docCategoryOrder: ['งบประมาณ', 'เผยแพร่ความรู้', 'แบบฟอร์ม'],
       documents: [
         {
-          title: 'คู่มือการใช้งานระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส (E-book)',
-          category: 'เผยแพร่ความรู้ • E-book PDF',
-          viewUrl: './budget_monitoring_manual_2570.pdf',
-          downloadUrl: './budget_monitoring_manual_2570.pdf'
-        },
-        {
           title: 'เทศบัญญัติงบประมาณรายจ่าย พ.ศ. 2570 (ฉบับจริง)',
-          category: 'งบประมาณ • PDF',
+          category: 'งบประมาณ',
+          fileType: 'PDF',
           viewUrl: 'https://drive.google.com/file/d/1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu/view?usp=drivesdk',
           downloadUrl: 'https://drive.google.com/uc?export=download&id=1cCxLglBWI9LFQZ9l6rvR2uxZrnImltNu'
         },
         {
+          title: 'คู่มือการใช้งานระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส (E-book)',
+          category: 'เผยแพร่ความรู้',
+          fileType: 'E-book PDF',
+          viewUrl: './budget_monitoring_manual_2570.pdf',
+          downloadUrl: './budget_monitoring_manual_2570.pdf'
+        },
+        {
           title: 'แบบฟอร์มขอรับบริการข้อมูลสถิติ',
-          category: 'แบบฟอร์ม • DOCX',
+          category: 'แบบฟอร์ม',
+          fileType: 'DOCX',
           viewUrl: '#',
           downloadUrl: '#'
         }
       ]
     };
 
+    const DOC_CAT_META = {
+      'งบประมาณ':       { badge: 'bg-sky-50 text-sky-700 border-sky-200', dot: 'bg-sky-500' },
+      'เผยแพร่ความรู้':  { badge: 'bg-violet-50 text-violet-700 border-violet-200', dot: 'bg-violet-500' },
+      'แบบฟอร์ม':        { badge: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-500' },
+      'default':         { badge: 'bg-slate-100 text-slate-700 border-slate-200', dot: 'bg-slate-400' }
+    };
+
     let catFilter = 'ทั้งหมด';
+    let docCatFilter = 'ทั้งหมด';
     const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
     function updateClock() {
@@ -395,21 +432,85 @@
       }).join('');
     }
 
+    function clearDocSearch() {
+      document.getElementById('docSearch').value = '';
+      renderDocs();
+    }
+
+    function resetDocFilters() {
+      docCatFilter = 'ทั้งหมด';
+      document.getElementById('docSearch').value = '';
+      renderDocs();
+    }
+
     function renderDocs() {
-      document.getElementById('docsGrid').innerHTML = PORTAL_CONFIG.documents.map(d => {
-        const ph = !d.viewUrl || d.viewUrl === '#';
-        const isLocalPdf = d.downloadUrl && d.downloadUrl.endsWith('.pdf') && d.downloadUrl.startsWith('./');
+      const qRaw = document.getElementById('docSearch').value;
+      const q = qRaw.trim().toLowerCase();
+      document.getElementById('clearDocSearch').classList.toggle('hidden', !qRaw);
+
+      const docs = PORTAL_CONFIG.documents;
+      const allCats = [...new Set([...PORTAL_CONFIG.docCategoryOrder, ...docs.map(d => d.category)])];
+
+      const searchMatched = docs.filter(d =>
+        !q || `${d.title} ${d.category} ${d.fileType}`.toLowerCase().includes(q)
+      );
+
+      const pills = ['ทั้งหมด', ...allCats];
+      document.getElementById('docPills').innerHTML = pills.map(c => {
+        const count = c === 'ทั้งหมด'
+          ? searchMatched.length
+          : searchMatched.filter(d => d.category === c).length;
+        const active = docCatFilter === c;
+        return `<button onclick="docCatFilter='${c}';renderDocs();" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition cursor-pointer ${active ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white border-transparent shadow-md shadow-violet-500/25' : 'bg-white/90 text-slate-600 border-white shadow-sm hover:border-violet-200'}">${esc(c)} <span class="opacity-75 text-[11px]">(${count})</span></button>`;
+      }).join('');
+
+      const visibleDocs = searchMatched.filter(d => docCatFilter === 'ทั้งหมด' || d.category === docCatFilter);
+      const wrap = document.getElementById('docsGroupedWrap');
+      const empty = document.getElementById('docEmpty');
+
+      if (!visibleDocs.length) {
+        wrap.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const groups = (docCatFilter === 'ทั้งหมด' ? allCats : [docCatFilter])
+        .map(cat => ({ cat, items: visibleDocs.filter(d => d.category === cat) }))
+        .filter(g => g.items.length > 0);
+
+      wrap.innerHTML = groups.map(g => {
+        const meta = DOC_CAT_META[g.cat] || DOC_CAT_META.default;
         return `
-          <article class="portal-card rounded-2xl p-5 border border-indigo-100 flex items-center justify-between gap-3">
-            <div>
-              <span class="text-[11px] font-semibold text-indigo-700">${esc(d.category)}</span>
-              <h3 class="text-sm sm:text-base font-bold text-indigo-950 mt-0.5">${esc(d.title)}</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${meta.dot}"></span>
+                <h3 class="text-sm sm:text-base font-bold text-indigo-950">${esc(g.cat)}</h3>
+                <span class="text-xs text-slate-400">(${g.items.length} รายการ)</span>
+              </div>
             </div>
-            <div class="flex gap-2 shrink-0">
-              <a href="${esc(d.viewUrl)}" ${ph?'onclick="return false;"':'target="_blank" rel="noopener noreferrer"'} class="px-3 py-1.5 text-xs font-medium bg-indigo-50 text-indigo-900 rounded-xl">เปิดดู</a>
-              <a href="${esc(d.downloadUrl||d.viewUrl)}" ${ph?'onclick="return false;"': (isLocalPdf ? 'download' : 'target="_blank" rel="noopener noreferrer"')} class="px-3 py-1.5 text-xs font-semibold bg-indigo-950 text-white rounded-xl">ดาวน์โหลด</a>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${g.items.map(d => {
+                const ph = !d.viewUrl || d.viewUrl === '#';
+                const isLocalPdf = d.downloadUrl && d.downloadUrl.endsWith('.pdf') && d.downloadUrl.startsWith('./');
+                return `
+                  <article class="portal-card rounded-2xl p-5 border border-indigo-100 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${meta.badge}">${esc(d.category)} • ${esc(d.fileType)}</span>
+                      <h4 class="text-sm sm:text-base font-bold text-indigo-950 mt-1.5 leading-snug">${esc(d.title)}</h4>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                      <a href="${esc(d.viewUrl)}" ${ph ? 'onclick="alert(\'อยู่ระหว่างเตรียมไฟล์เอกสาร\');return false;"' : 'target="_blank" rel="noopener noreferrer"'}
+                         class="px-3 py-1.5 text-xs font-medium rounded-xl transition ${ph ? 'bg-slate-100 text-slate-400' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-900'}">เปิดดู</a>
+                      <a href="${esc(d.downloadUrl || d.viewUrl)}" ${ph ? 'onclick="alert(\'อยู่ระหว่างเตรียมไฟล์เอกสาร\');return false;"' : (isLocalPdf ? 'download' : 'target="_blank" rel="noopener noreferrer"')}
+                         class="px-3 py-1.5 text-xs font-semibold rounded-xl transition ${ph ? 'bg-slate-200 text-slate-400' : 'bg-indigo-950 hover:bg-indigo-800 text-white'}">ดาวน์โหลด</a>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
